@@ -290,7 +290,8 @@
   const monthly = (sum, months) => {
     if (sum <= 0) return 0;
     const r = credit.rate / 100 / 12;
-    return r ? (sum * r) / (1 - Math.pow(1 + r, -months)) : sum / months;
+    const pay = r ? (sum * r) / (1 - Math.pow(1 + r, -months)) : sum / months;
+    return Math.round(pay / 1000) * 1000; // платёж примерный — показываем до тысячи
   };
 
   const HEART = '<svg class="icon heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>';
@@ -1160,7 +1161,7 @@
     const step = (now) => {
       const p = Math.min(1, (now - t0) / dur);
       shownPay = from + (to - from) * (1 - Math.pow(1 - p, 3));
-      outEl.textContent = fmt(p < 1 ? Math.round(shownPay / 100) * 100 : to);
+      outEl.textContent = fmt(p < 1 ? Math.round(shownPay / 1000) * 1000 : to);
       if (p < 1) payAnim = requestAnimationFrame(step);
     };
     payAnim = requestAnimationFrame(step);
