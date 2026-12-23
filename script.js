@@ -1329,6 +1329,75 @@
     if (!roadRaf) roadRaf = requestAnimationFrame(tickRoad);
   };
 
+  /* ---------- «Восхождение к ключам»: машинка едет по хребту при прокрутке ---------- */
+  const peak = $('#peak'), scene = $('#peakScene');
+  if (peak && scene) {
+    const items = $$('.peak__step', peak), pCar = $('.peak__car', scene), flag = $('.peak__flag', scene);
+    const trail = $('.peak__trail', scene), trailSvg = $('svg', trail), trailPath = $('path', trail), hill = $('.peak__hill', scene);
+    const wide = matchMedia('(min-width: 961px)');
+    let W = 0, H = 0, pts = [], table = [], pos = 0, goal = 0, raf = 0, prev = 0;
+    const off = (el) => { let x = 0, y = 0; for (let n = el; n && n !== peak; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return [x, y]; };
+    const measure = () => {
+      W = scene.clientWidth; H = scene.clientHeight;
+      if (!W || !H) return;
+      if (wide.matches) {                                   // на компьютере хребет проходит через кружки шагов
+        const sx = scene.offsetLeft;
+        pts = items.map((it) => { const d = it.firstElementChild, o = off(d); return [o[0] - sx + d.offsetWidth / 2, o[1] + d.offsetHeight / 2]; });
+      } else pts = [[.1, .84], [.29, .72], [.47, .6], [.65, .46], [.83, .34]].map(([x, y]) => [x * W, y * H]);
+      const f = (n) => n.toFixed(1), start = [-20, Math.min(H, pts[0][1] + (wide.matches ? 46 : 12))], all = [start, ...pts];
+      let d = `M${f(start[0])} ${f(start[1])}`;
+      for (let i = 1; i < all.length; i++) {                // мягкие уступы: у каждого шага склон становится положе
+        const [x0, y0] = all[i - 1], [x1, y1] = all[i], k = (x1 - x0) * .42;
+        d += `C${f(x0 + k)} ${f(y0 - (y0 - y1) * .16)} ${f(x1 - k)} ${f(y1 + (y0 - y1) * .16)} ${f(x1)} ${f(y1)}`;
+      }
+      const top = pts[4], rest = W - top[0];
+      hill.setAttribute('d', `${d}C${f(top[0] + rest * .4)} ${f(top[1] + 4)} ${f(top[0] + rest * .6)} ${f(top[1] + H * .1)} ${W + 20} ${f(top[1] + H * .2)}V${H}H-20Z`);
+      $('.peak__line', scene).setAttribute('d', d); trailPath.setAttribute('d', d);
+      const ridge = (a) => 'M' + a.map(([x, y]) => `${f(x * W)} ${f(y * H)}`).join('L') + `V${H}H0Z`;
+      $('.peak__far', scene).setAttribute('d', ridge([[0, .62], [.1, .5], [.2, .64], [.36, .36], [.46, .5], [.62, .2], [.74, .36], [.88, .1], [1, .3]]));
+      $('.peak__near', scene).setAttribute('d', ridge([[0, .74], [.14, .62], [.27, .7], [.44, .48], [.55, .56], [.71, .3], [.8, .4], [.94, .22], [1, .34]]));
+      const len = trailPath.getTotalLength(); table = [];
+      for (let i = 0; i <= 160; i++) { const q = trailPath.getPointAtLength(len * i / 160); table.push([q.x, q.y]); }
+      flag.style.left = top[0] + 'px'; flag.style.top = top[1] - (wide.matches ? 16 : 0) + 'px';
+      draw();
+    };
+    const yAt = (x) => {
+      let i = 1; while (i < 160 && table[i][0] < x) i++;
+      const a = table[i - 1], b = table[i], t = Math.min(1, Math.max(0, (x - a[0]) / (b[0] - a[0] || 1)));
+      return [a[1] + (b[1] - a[1]) * t, Math.atan2(b[1] - a[1], b[0] - a[0])];
+    };
+    const draw = () => {
+      if (!table.length) return;
+      // pos: 0 — у первого шага, 1 — на вершине; у флажка машинка останавливается чуть раньше
+      const seg = pos * 4, i = Math.min(3, Math.floor(seg)), t = seg - i;
+      const x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t, cx = x - pos * (wide.matches ? 58 : 34), [y, a] = yAt(cx);
+      trail.style.transform = `translateX(${x - W}px)`; trailSvg.style.transform = `translateX(${W - x}px)`;
+      pCar.style.transform = `translate(${cx}px, ${y - 1}px) rotate(${a}rad)`;
+      items.forEach((it, n) => it.classList.toggle('is-on', seg >= n - .04));
+      peak.classList.toggle('is-top', pos > .985);
+    };
+    const want = () => {
+      const vh = innerHeight, lim = (v) => Math.min(1, Math.max(0, v));
+      if (wide.matches) { const r = peak.getBoundingClientRect(); return lim((vh * .62 - r.top) / (vh * .62 - Math.max(76, (vh - r.height) / 2))); }
+      // на телефоне ведёт список: шаг загорается, когда поднялся к середине видимого места под горой
+      const line = scene.getBoundingClientRect().bottom + (vh - scene.getBoundingClientRect().bottom) * .5, c = items.map((it) => it.getBoundingClientRect().top);
+      if (line <= c[0]) return 0;
+      for (let i = 0; i < 4; i++) if (line < c[i + 1]) return (i + (line - c[i]) / (c[i + 1] - c[i])) / 4;
+      return 1;
+    };
+    const tick = (now) => {
+      const dt = Math.min(64, now - (prev || now)); prev = now;
+      pos += (goal - pos) * (1 - Math.exp(-dt / 220));
+      if (Math.abs(goal - pos) < .001) pos = goal;
+      draw();
+      raf = pos !== goal ? requestAnimationFrame(tick) : 0; if (!raf) prev = 0;
+    };
+    const move = () => { goal = reduced ? 1 : want(); if (reduced) { pos = 1; draw(); } else if (!raf && goal !== pos) raf = requestAnimationFrame(tick); };
+    if ('ResizeObserver' in window) new ResizeObserver(() => { measure(); move(); }).observe(peak);
+    addEventListener('scroll', move, { passive: true });
+    measure(); move();
+  }
+
   /* ---------- Нижняя панель на телефоне ---------- */
   const bar = $('#mbar');
   const phoneDigits = digits(CFG.phone);
