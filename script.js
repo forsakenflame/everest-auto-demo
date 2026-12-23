@@ -1186,7 +1186,7 @@
   const waUrl = (text) => `https://wa.me/${digits(CFG.whatsapp)}?text=${encodeURIComponent(text)}`;
   const updateWa = () => {
     $$('[data-wa="general"]').forEach((a) => { a.href = waUrl(t().waHello); });
-    $$('[data-wa^="swap"]').forEach((a) => { a.href = waUrl(t().waSwap[a.dataset.wa]); });
+    syncSell();
     $$('[data-wa="credit"]').forEach((a) => {
       a.href = waUrl(t().waCredit(fmt(lastCalc.price || 0), fmt(lastCalc.down || 0), months, fmt(lastCalc.pay || 0)));
     });
@@ -1194,6 +1194,12 @@
 
   /* ---------- Форма «Продать авто» ---------- */
   const form = $('#sellForm');
+  // выбран trade-in, комиссия или выкуп — меняем заголовок и пояснение формы
+  function syncSell() {
+    const f = $('#sellForm'), m = f.elements.mode.value;
+    $('#sellFormT').textContent = t().sellT[m]; $('#sellNote').textContent = t().sellN[m];
+  }
+  [...form.elements.mode].forEach((r) => r.addEventListener('change', () => { syncSell(); $('.form__ok', form).hidden = true; }));
   const phoneMask = (v) => {
     let d = digits(v);
     if (d.startsWith('8')) d = '7' + d.slice(1);
@@ -1238,7 +1244,7 @@
     if (digits(form.phone.value).length === 10) form.phone.value = phoneMask('7' + digits(form.phone.value));
     const bad = Object.keys(checks).filter((n) => !validate(n));
     if (bad.length) { form[bad[0]].focus(); return; }
-    const url = waUrl(t().waSell({ car: form.car.value.trim(), year: form.year.value, want: form.want.value, phone: form.phone.value }));
+    const url = waUrl(t().waSell({ mode: form.elements.mode.value, car: form.car.value.trim(), year: form.year.value, want: form.want.value, phone: form.phone.value }));
     $('.form__ok', form).hidden = false;
     window.open(url, '_blank', 'noopener');
   });
@@ -1278,56 +1284,6 @@
     goTo('pickReq');
     setTimeout(() => pickForm.wish.focus({ preventScroll: true }), 1300);
   }
-
-  /* ---------- Дорога «Продать авто»: машинка едет при прокрутке ---------- */
-  const road = $('#road'), fillEl = $('#roadFill'), roadCar = $('#roadCar');
-  const steps = $$('.step', road);
-  let target = 0, current = 0, roadRaf = 0, lastT = 0;
-  let stops = steps.map((_, i) => i / (steps.length - 1));
-  // на телефоне дорога вертикальная: тянем её только до точки последнего шага, а доли считаем по высоте шагов
-  const measureRoad = () => {
-    const track = fillEl.parentNode;
-    if (matchMedia('(max-width: 760px)').matches) {
-      const last = steps[steps.length - 1];
-      track.style.bottom = road.clientHeight - last.offsetTop - 13 + 'px';
-      const h = last.offsetTop || 1;
-      stops = steps.map((st) => st.offsetTop / h);
-    } else {
-      track.style.bottom = '';
-      stops = steps.map((_, i) => i / (steps.length - 1));
-    }
-  };
-  const roadTarget = () => {
-    const r = road.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const vertical = matchMedia('(max-width: 760px)').matches;
-    // начинаем, когда блок поднялся до 85% экрана; заканчиваем, когда он у 35%
-    const start = vh * 0.85, end = vertical ? vh * 0.35 - r.height * 0.75 : vh * 0.4;
-    return Math.min(1, Math.max(0, (start - r.top) / (start - end)));
-  };
-  const drawRoad = () => {
-    const vertical = matchMedia('(max-width: 760px)').matches;
-    fillEl.style.transform = vertical ? `scaleY(${current})` : `scaleX(${current})`;
-    if (!vertical) {
-      roadCar.style.transform = `translateX(${current * fillEl.parentNode.clientWidth}px)`;
-    }
-    // шаг загорается, когда линия (или машинка) доехала до его точки
-    steps.forEach((s, i) => s.classList.toggle('is-on', current >= stops[i] - 0.01));
-  };
-  const tickRoad = (now) => {
-    const dt = Math.min(64, now - (lastT || now)); lastT = now;
-    // плавное «догоняние» цели, скорость не зависит от частоты экрана
-    current += (target - current) * (1 - Math.exp(-dt / 160));
-    if (Math.abs(target - current) < 0.001) current = target;
-    drawRoad();
-    roadRaf = current !== target ? requestAnimationFrame(tickRoad) : 0;
-    if (!roadRaf) lastT = 0;
-  };
-  const onScrollRoad = () => {
-    target = roadTarget();
-    if (reduced) { current = target; drawRoad(); return; }
-    if (!roadRaf) roadRaf = requestAnimationFrame(tickRoad);
-  };
 
   /* ---------- «Восхождение к ключам»: машинка едет по хребту при прокрутке ---------- */
   const peak = $('#peak'), scene = $('#peakScene');
@@ -1434,14 +1390,10 @@
   renderTerms();
   calc(false);
   onScrollHeader();
-  measureRoad();
-  onScrollRoad();
-  window.addEventListener('scroll', () => { onScrollHeader(); onScrollRoad(); updateBar(); }, { passive: true });
+  window.addEventListener('scroll', () => { onScrollHeader(); updateBar(); }, { passive: true });
   renderBrands();
   renderFavBtn();
   updateBar();
   syncCmp();
   openFromUrl();
-  window.addEventListener('resize', () => { measureRoad(); onScrollRoad(); drawRoad(); });
-  if (document.fonts) document.fonts.ready.then(() => { measureRoad(); drawRoad(); });
 })();

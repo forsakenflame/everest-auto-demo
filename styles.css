@@ -337,33 +337,14 @@ input[type=range]:active::-webkit-slider-thumb { transform: scale(1.12); }
 /* ---------- Почему мы ---------- */
 .why { background: var(--bg-2); }
 
-/* ---------- Продать авто: дорога ---------- */
-.road { position: relative; margin-top: 12px; }
-.road__track { position: absolute; left: 11px; right: calc((100% - 72px) / 4 - 11px); top: 13px; height: 4px; border-radius: 4px; background: repeating-linear-gradient(90deg, rgba(12, 42, 66, .2) 0 14px, transparent 14px 26px); }
-.road__fill { position: absolute; inset: 0; border-radius: 4px; background: var(--accent); transform-origin: left; transform: scaleX(0); }
-.road__car { position: absolute; left: -32px; top: -25px; width: 64px; height: 28px; will-change: transform; }
-.road__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-.step { position: relative; z-index: 1; padding-top: 52px; opacity: .72; transition: opacity .5s var(--ease); }
-.step.is-on { opacity: 1; }
-.step__dot { position: absolute; left: 0; top: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--bg); border: 3px solid rgba(12, 42, 66, .3); transition: border-color .4s var(--ease), transform .4s var(--ease); }
-.step.is-on .step__dot { border-color: var(--accent); transform: scale(1.1); }
-.step h3 { font: 600 19px/1.3 var(--font-d); margin-bottom: 8px; }
-.step p { color: var(--ink-soft); font-size: 15px; }
-@media (max-width: 760px) {
-  .road__track { left: 9px; right: auto; top: 13px; bottom: 0; width: 4px; height: auto; background: repeating-linear-gradient(180deg, rgba(12, 42, 66, .2) 0 14px, transparent 14px 26px); }
-  .road__fill { transform-origin: top; transform: scaleY(0); }
-  .road__car { display: none; }
-  .road__steps { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .step { padding: 0 0 0 44px; }
-  .step__dot { top: 2px; }
-}
-
 /* ---------- Формы ---------- */
 .form { margin-top: clamp(40px, 6vw, 72px); padding: clamp(22px, 3.4vw, 36px); border-radius: calc(var(--r) + 6px); background: var(--surface); border: 1px solid var(--line); max-width: 860px; }
 .form__title { font: 700 24px/1.2 var(--font-d); letter-spacing: -0.02em; margin-bottom: 22px; }
 .form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; margin-bottom: 22px; }
 .field { display: grid; gap: 8px; font-size: 15px; color: var(--ink-soft); }
+.field { min-width: 0; }
 .field input {
+  width: 100%; min-width: 0;
   min-height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(12, 42, 66, .16); background: var(--bg-2);
   font-size: 16px; color: var(--ink); caret-color: var(--accent); transition: border-color .18s var(--ease);
 }
@@ -655,7 +636,6 @@ body.is-locked .cmpbar { opacity: 0; visibility: hidden; pointer-events: none; }
   .hcar__shine, .map__pin::after { animation: none; }
   .hero__text > *, .hero__rating { animation-duration: .5s; transform: none; }
   .reveal, .car { transform: none; }
-  .road__car { transition: none; }
   .is-pop .heart { animation: none; }
   .car--skel::after { animation: none; }
   .cmpbar, .cmpbar.is-shown { transition: opacity .2s linear, visibility 0s; }
@@ -753,37 +733,33 @@ body.is-locked .cmpbar { opacity: 0; visibility: hidden; pointer-events: none; }
   .gift__stage { margin-inline: -4%; }
 }
 
-/* ---------- Обмен ---------- */
-.swap__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.swap__card { display: flex; flex-direction: column; gap: 10px; padding: 26px 24px 24px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); }
-.swap__card h3 { font: 600 20px/1.25 var(--font-d); letter-spacing: -0.01em; margin-top: 8px; }
-.swap__card p { flex: 1; color: var(--ink-soft); font-size: 15px; }
-.swap__card .btn { align-self: flex-start; margin-top: 8px; }
-.swap__pair { display: flex; align-items: center; gap: 10px; }
-.swap__a, .swap__b {
-  width: 56px; height: 56px; flex: none; display: grid; place-items: center; border-radius: 16px;
-  background: rgba(12, 42, 66, .06); border: 1px solid var(--line);
-  transition: transform .6s cubic-bezier(.65, 0, .35, 1);
-}
-.swap__b { background: rgba(15, 103, 170, .14); border-color: rgba(15, 103, 170, .35); }
-.swap__a svg, .swap__b svg { width: 38px; height: 38px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.swap__b svg { stroke: var(--accent-text); }
-.swap__arr { display: grid; transition: transform .6s cubic-bezier(.65, 0, .35, 1); }
-.swap__arr svg { width: 24px; height: 24px; fill: none; stroke: var(--accent-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-/* при наведении две стороны обмена меняются местами */
-@media (hover: hover) {
-  .swap__card:hover .swap__a { transform: translateX(100px); }
-  .swap__card:hover .swap__b { transform: translateX(-100px); }
-  .swap__card:hover .swap__arr { transform: rotate(180deg); }
-}
-@media (max-width: 900px) { .swap__grid { grid-template-columns: minmax(0, 1fr); } }
+/* ---------- Продать авто: выбор варианта и одна форма ---------- */
+.swap__cols { display: grid; gap: 20px; }
+.swap__cols .form { margin-top: 0; max-width: none; }
+.swap__opts { display: grid; gap: 12px; align-content: stretch; }
+.swap__opt { position: relative; display: grid; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.swap__opt input { position: absolute; left: 24px; top: 24px; width: 24px; height: 24px; margin: 0; opacity: 0; pointer-events: none; }
+.swap__card { display: grid; grid-template-columns: 52px minmax(0, 1fr) 24px; gap: 16px; align-items: center; padding: 18px 20px; border-radius: var(--r); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .2s var(--ease), background-color .2s var(--ease); }
+.swap__ic { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; background: rgba(15, 103, 170, .12); transition: background-color .2s var(--ease); }
+.swap__ic svg { width: 32px; height: 32px; fill: none; stroke: var(--accent-text); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke .2s var(--ease); }
+.swap__txt { display: grid; gap: 4px; }
+.swap__txt b { font: 700 19px/1.25 var(--font-d); letter-spacing: -.02em; color: var(--ink); }
+.swap__txt span { font-size: 15px; line-height: 1.45; color: var(--ink-soft); }
+.swap__check { width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 2px #a9c6da; position: relative; }
+.swap__check::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 12.5 3.5 3.5 7-8'/%3E%3C/svg%3E") center / 100% no-repeat; transform: scale(0); transition: transform .25s var(--ease); }
+input:checked + .swap__card { background: #fff; box-shadow: inset 0 0 0 2px var(--accent), 0 14px 30px -20px rgba(15, 103, 170, .7); }
+input:checked + .swap__card .swap__ic { background: var(--accent); } input:checked + .swap__card .swap__ic svg { stroke: #fff; }
+input:checked + .swap__card .swap__check::after { transform: none; }
+input:focus-visible + .swap__card { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (hover: hover) { .swap__opt:hover input:not(:checked) + .swap__card { box-shadow: inset 0 0 0 1px var(--accent); } }
+@media (min-width: 961px) { .swap__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; } }
+@media (max-width: 480px) { .swap__card { grid-template-columns: 44px minmax(0, 1fr) 24px; gap: 12px; padding: 16px 14px; } .swap__ic { width: 44px; height: 44px; } .swap__ic svg { width: 27px; height: 27px; } }
 
 @media (prefers-reduced-motion: reduce) {
   .stage__hex, .is-tied .gift__hex { animation: none; opacity: 1; }
   .fact { transform: none; }
   .gift__band, .gift__tail, .gift__loop, .gift__knot, .gift__bowshadow { transition-duration: .01s; transition-delay: 0s !important; }
   .is-tied .gift__shine { animation: none; }
-  .swap__a, .swap__b, .swap__arr { transition: none; }
 }
 
 /* ---------- Отзывы из 2ГИС ---------- */
@@ -812,9 +788,8 @@ body.is-locked .cmpbar { opacity: 0; visibility: hidden; pointer-events: none; }
 
 /* светлая тема: то, что раньше держалось на тёмном фоне */
 .car__pic, .modal__pic, .cmp__pic { background: linear-gradient(180deg, #e4eff7, #bfd5e4); }
-.demo-note, .step { opacity: 1; } .step:not(.is-on) .step__dot { opacity: .7; }
+.demo-note { opacity: 1; }
 input[type=range]::-webkit-slider-thumb { background: #fff; } input[type=range]::-moz-range-thumb { background: #fff; }
-.swap__b { background: rgba(15, 103, 170, .14) !important; color: var(--accent-text) !important; }
 .lb { --ink: #fff; --ink-soft: #cfd3d8; }
 .modal__back { background: rgba(12, 42, 66, .55); }
 .car__tag, .car__tag--order { background: rgba(255, 255, 255, .92); color: var(--ink); }

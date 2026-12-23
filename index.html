@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -127,7 +127,6 @@
       <nav class="nav" id="nav" aria-label="Разделы" data-i18n-aria="navAria">
         <a href="#catalog" data-i18n="navCatalog">Каталог</a>
         <a href="#credit" data-i18n="navCredit">Кредит</a>
-        <a href="#swap" data-i18n="navSwap">Выкуп</a>
         <a href="#sell" data-i18n="navSell">Продать авто</a>
         <a href="#contacts" data-i18n="navContacts">Контакты</a>
       </nav>
@@ -163,7 +162,7 @@
       <p class="hero__lead up" style="--n:2" data-i18n="heroLead">Changan, BYD, Kia — новые и с пробегом. Кредит без первоначального взноса, trade-in и гарантия на автомобиль. Ключи — в день обращения.</p>
       <div class="hero__btns up" style="--n:3">
             <a class="btn btn--accent" href="#catalog" data-i18n="ctaPick">Выбрать авто</a>
-            <a class="btn btn--ghost" href="#swap" data-i18n="ctaSell">Продать своё</a>
+            <a class="btn btn--ghost" href="#sell" data-i18n="ctaSell">Продать своё</a>
           </div>
       <a class="hero__rating up" style="--n:4" id="heroRating" href="#" target="_blank" rel="noopener"><span class="hero__score">5,0</span><span class="hero__stars" aria-hidden="true">★★★★★</span><span data-i18n="heroRating">88 оценок в 2ГИС</span></a>
       <div class="c3" data-move="climb" data-car='{"body": "trek", "color": "#c4622d", "accent": "#1f86c9", "plate": "EVEREST AUTO", "seats": "#3a3d42", "yaw": 0.55, "mirror": 0}' data-slope="7" aria-hidden="true"><img src="img/car.webp?v=3" width="1400" height="700" alt="" fetchpriority="high"></div>
@@ -364,45 +363,50 @@
       </div>
     </section>
 
-    <!-- ========== Выкуп, комиссия, trade-in ========== -->
-    <section class="section swap" id="swap" aria-labelledby="swapTitle">
+    <!-- ========== Продать авто: trade-in, комиссия, выкуп — один раздел, одна форма (выбор попадает в сообщение WhatsApp) ========== -->
+    <section class="section swap" id="sell" aria-labelledby="sellTitle">
       <div class="wrap">
         <div class="sec-head reveal">
-          <h2 class="sec-title" id="swapTitle" data-i18n-html="swapTitle">Выкуп, комиссия, <span class="nowrap">trade-in</span>&nbsp;— <em>как вам удобнее</em></h2>
-          <p class="sec-lead" data-i18n="swapLead">«Выкуп · Комиссия» — это написано прямо на логотипе салона. Выберите, как расстаться со старой машиной.</p>
+          <h2 class="sec-title" id="sellTitle" data-i18n-html="sellTitle">Продайте своё авто&nbsp;— <em>как вам удобнее</em></h2>
+          <p class="sec-lead" data-i18n="sellLead">Выберите вариант и напишите, что за машина. Менеджер ответит в WhatsApp.</p>
         </div>
-        <ul class="swap__grid">
-          <li class="swap__card reveal">
-            <div class="swap__pair" aria-hidden="true">
-              <span class="swap__a"><svg viewBox="0 0 48 48"><path d="M7 31h34M11 31l4-9c1-2 2.4-3 5-3h8c2.6 0 4 1 5 3l4 9M9 31v6h6v-3h18v3h6v-6"/></svg></span>
-              <span class="swap__arr"><svg viewBox="0 0 24 24"><path d="M4 9h15m0 0-4-4m4 4-4 4M20 15H5m0 0 4-4m-4 4 4 4"/></svg></span>
-              <span class="swap__b"><svg viewBox="0 0 48 48"><path d="M5 31h38M9 31l5-10c1-2 2.4-3 5-3h12c2 0 3 .6 4.4 2.4L41 27v4M7 31v6h6v-3h22v3h6v-6"/></svg></span>
+        <div class="swap__cols">
+          <div class="swap__opts reveal" role="radiogroup" aria-labelledby="sellTitle">
+            <label class="swap__opt"><input type="radio" name="mode" value="trade" form="sellForm" checked>
+              <span class="swap__card"><span class="swap__ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M5 17h33m0 0-8-8m8 8-8 8M43 32H10m0 0 8-8m-8 8 8 8"/></svg></span><span class="swap__txt"><b data-i18n="sw1">Trade-in</b><span data-i18n-html="sw1t">Старая машина идёт в зачёт новой. По акции&nbsp;— до 1,5&nbsp;млн&nbsp;₸ к оценке, условия уточняйте.</span></span><i class="swap__check" aria-hidden="true"></i></span></label>
+            <label class="swap__opt"><input type="radio" name="mode" value="comm" form="sellForm">
+              <span class="swap__card"><span class="swap__ic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="17" cy="16" r="5"/><circle cx="31" cy="16" r="5"/><path d="M8 37c0-6 4-10 9-10s9 4 9 10M22 37c0-6 4-10 9-10s9 4 9 10"/></svg></span><span class="swap__txt"><b data-i18n="sw2">Комиссия</b><span data-i18n-html="sw2t">Машина стоит в салоне, мы показываем её покупателям и в Instagram. Цену решаем вместе, деньги&nbsp;— вам.</span></span><i class="swap__check" aria-hidden="true"></i></span></label>
+            <label class="swap__opt"><input type="radio" name="mode" value="cash" form="sellForm">
+              <span class="swap__card"><span class="swap__ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="14" width="34" height="21" rx="4"/><path d="M19 19h10M24 19v12M19 23h10"/></svg></span><span class="swap__txt"><b data-i18n="sw3">Выкуп</b><span data-i18n-html="sw3t">Не хотите ждать покупателя? Оценим машину и выкупим её сами&nbsp;— деньги сразу.</span></span><i class="swap__check" aria-hidden="true"></i></span></label>
+          </div>
+          <form class="form sell__form reveal" id="sellForm" novalidate>
+            <h3 class="form__title" id="sellFormT" aria-live="polite">Заявка на trade-in</h3>
+            <div class="form__grid">
+              <label class="field">
+                <span data-i18n="fCar">Марка и модель</span>
+                <input name="car" autocomplete="off" required placeholder="Toyota Camry" maxlength="60">
+                <em class="field__err" data-i18n="errCar">Напишите марку и модель</em>
+              </label>
+              <label class="field">
+                <span data-i18n="fYear">Год</span>
+                <input name="year" inputmode="numeric" required placeholder="2019" maxlength="4">
+                <em class="field__err" data-i18n="errYear">Год от 1990 до нынешнего</em>
+              </label>
+              <label class="field">
+                <span data-i18n="fWant">Желаемая цена, ₸</span>
+                <input name="want" inputmode="numeric" placeholder="9 500 000" maxlength="14">
+              </label>
+              <label class="field">
+                <span data-i18n="fPhone">Телефон</span>
+                <input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 (7__) ___-__-__">
+                <em class="field__err" data-i18n="errPhone">Нужен номер из 11 цифр</em>
+              </label>
             </div>
-            <h3 data-i18n="sw1">Trade-in</h3>
-            <p data-i18n="sw1t">Старая машина идёт в зачёт новой. Салон проводит акции trade-in — до 1,5 млн ₸ к оценке (условия уточняйте).</p>
-            <a class="btn btn--ghost btn--small wa-link" href="#" target="_blank" rel="noopener" data-wa="swapCar" data-i18n="swBtn">Обсудить в WhatsApp</a>
-          </li>
-          <li class="swap__card reveal">
-            <div class="swap__pair" aria-hidden="true">
-              <span class="swap__a"><svg viewBox="0 0 48 48"><path d="M7 31h34M11 31l4-9c1-2 2.4-3 5-3h8c2.6 0 4 1 5 3l4 9M9 31v6h6v-3h18v3h6v-6"/></svg></span>
-              <span class="swap__arr"><svg viewBox="0 0 24 24"><path d="M4 9h15m0 0-4-4m4 4-4 4M20 15H5m0 0 4-4m-4 4 4 4"/></svg></span>
-              <span class="swap__b"><svg viewBox="0 0 48 48"><circle cx="17" cy="16" r="5"/><circle cx="31" cy="16" r="5"/><path d="M8 37c0-6 4-10 9-10s9 4 9 10M22 37c0-6 4-10 9-10s9 4 9 10"/></svg></span>
-            </div>
-            <h3 data-i18n="sw2">Комиссия</h3>
-            <p data-i18n="sw2t">Оставьте машину в салоне: покажем покупателям вживую и в Instagram, деньги — вам.</p>
-            <a class="btn btn--ghost btn--small wa-link" href="#" target="_blank" rel="noopener" data-wa="swapHome" data-i18n="swBtn">Обсудить в WhatsApp</a>
-          </li>
-          <li class="swap__card reveal">
-            <div class="swap__pair" aria-hidden="true">
-              <span class="swap__a"><svg viewBox="0 0 48 48"><path d="M7 31h34M11 31l4-9c1-2 2.4-3 5-3h8c2.6 0 4 1 5 3l4 9M9 31v6h6v-3h18v3h6v-6"/></svg></span>
-              <span class="swap__arr"><svg viewBox="0 0 24 24"><path d="M4 12h15m0 0-5-5m5 5-5 5"/></svg></span>
-              <span class="swap__b"><svg viewBox="0 0 48 48"><rect x="7" y="14" width="34" height="21" rx="4"/><path d="M19 19h10M24 19v12M19 23h10"/></svg></span>
-            </div>
-            <h3 data-i18n="sw3">Выкуп</h3>
-            <p data-i18n="sw3t">Не хотите ждать покупателя? Оценим машину и выкупим её сами — деньги сразу.</p>
-            <a class="btn btn--ghost btn--small wa-link" href="#" target="_blank" rel="noopener" data-wa="swapCash" data-i18n="swBtn">Обсудить в WhatsApp</a>
-          </li>
-        </ul>
+            <button class="btn btn--accent btn--wide" type="submit" data-i18n="sellSend">Отправить в WhatsApp</button>
+            <p class="form__ok" role="status" data-i18n="formOk" hidden>Готово! Открыли WhatsApp с вашей заявкой — осталось нажать «Отправить».</p>
+            <p class="form__note" id="sellNote"></p>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -421,56 +425,6 @@
             <a class="btn btn--accent gis__btn" id="rating" href="https://2gis.kz/astana/firm/70000001114760915/tab/reviews" target="_blank" rel="noopener"><span data-i18n="revsAll">Оставить отзыв в 2ГИС</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ========== Продать авто ========== -->
-    <section class="section sell" id="sell" aria-labelledby="sellTitle">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <h2 class="sec-title" id="sellTitle" data-i18n-html="sellTitle">Продадим вашу машину&nbsp;— <em>вы занимаетесь своими делами</em></h2>
-          <p class="sec-lead" data-i18n="sellLead">Оставьте машину у нас: мы покажем её покупателям, оформим сделку и переведём деньги.</p>
-        </div>
-        <div class="road" id="road">
-          <div class="road__track" aria-hidden="true">
-            <div class="road__fill" id="roadFill"></div>
-            <svg class="road__car" id="roadCar" viewBox="0 0 64 28"><path d="M4 19c0-3 1-4 4-4.5L18 13c3-3.5 6-6 10-6h14c4 0 6 3 8.5 6.5L58 15c2 .5 3 1.5 3 3.5V22H4Z" fill="var(--accent)"/><circle cx="16" cy="22" r="4.5" fill="#0c0f13" stroke="var(--accent)" stroke-width="2"/><circle cx="48" cy="22" r="4.5" fill="#0c0f13" stroke="var(--accent)" stroke-width="2"/></svg>
-          </div>
-          <ol class="road__steps">
-            <li class="step"><span class="step__dot"></span><h3 data-i18n="s1">Заявка</h3><p data-i18n="s1t">Пишете в WhatsApp или оставляете заявку ниже.</p></li>
-            <li class="step"><span class="step__dot"></span><h3 data-i18n="s2">Осмотр и цена</h3><p data-i18n="s2t">Приезжаете, мы осматриваем машину и вместе решаем, за сколько продавать.</p></li>
-            <li class="step"><span class="step__dot"></span><h3 data-i18n="s3">Показ покупателям</h3><p data-i18n="s3t">Машина стоит в салоне, мы снимаем её и показываем в нашем Instagram.</p></li>
-            <li class="step"><span class="step__dot"></span><h3 data-i18n="s4">Деньги вам</h3><p data-i18n="s4t">Оформляем сделку и переводим деньги на ваш счёт.</p></li>
-          </ol>
-        </div>
-
-        <form class="form sell__form reveal" id="sellForm" novalidate>
-          <h3 class="form__title" data-i18n="sellFormT">Оценить мою машину</h3>
-          <div class="form__grid">
-            <label class="field">
-              <span data-i18n="fCar">Марка и модель</span>
-              <input name="car" autocomplete="off" required placeholder="Toyota Camry" maxlength="60">
-              <em class="field__err" data-i18n="errCar">Напишите марку и модель</em>
-            </label>
-            <label class="field">
-              <span data-i18n="fYear">Год</span>
-              <input name="year" inputmode="numeric" required placeholder="2019" maxlength="4">
-              <em class="field__err" data-i18n="errYear">Год от 1990 до нынешнего</em>
-            </label>
-            <label class="field">
-              <span data-i18n="fWant">Желаемая цена, ₸</span>
-              <input name="want" inputmode="numeric" placeholder="9 500 000" maxlength="14">
-            </label>
-            <label class="field">
-              <span data-i18n="fPhone">Телефон</span>
-              <input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 (7__) ___-__-__">
-              <em class="field__err" data-i18n="errPhone">Нужен номер из 11 цифр</em>
-            </label>
-          </div>
-          <button class="btn btn--accent btn--wide" type="submit" data-i18n="sellSend">Отправить в WhatsApp</button>
-          <p class="form__ok" role="status" data-i18n="formOk" hidden>Готово! Открыли WhatsApp с вашей заявкой — осталось нажать «Отправить».</p>
-          <p class="form__note" data-i18n="sellNote">Условия и комиссию менеджер называет до того, как машина встанет в салон.</p>
-        </form>
       </div>
     </section>
 
@@ -580,8 +534,8 @@
     <button type="button" class="lb__x" id="lbX" aria-label="Закрыть" data-i18n-aria="close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <script src="data.js?v=3" defer></script>
-  <script src="i18n.js?v=9" defer></script>
-  <script src="script.js?v=10" defer></script>
+  <script src="i18n.js?v=10" defer></script>
+  <script src="script.js?v=11" defer></script>
   <script type="module" src="car.js?v=8"></script>
 </body>
 </html>
