@@ -930,7 +930,7 @@ body { font-size: 16.5px; }
 .show__tab[aria-pressed="true"] { color: var(--sh-onink); }
 .show__tab.is-zero:not([aria-pressed="true"]) { opacity: .5; }
 .show__tab:active { transform: scale(.94); }
-.show__ic { height: 22px; width: 22px; fill: currentColor; } .show__ic--car { width: min(62px, 92%); }
+.show__ic { height: 22px; width: 22px; margin-block: 10.5px; fill: currentColor; } .show__ic--car { margin-block: 0; width: min(104px, 100%); height: auto; aspect-ratio: 324 / 135; object-fit: contain; }
 .show__lbl { font-size: 13px; font-weight: 600; line-height: 1.2; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .show__n { font-size: 13px; line-height: 1.2; min-height: 1.2em; font-variant-numeric: tabular-nums; }
 @media (hover: hover) {
@@ -958,7 +958,7 @@ body { font-size: 16.5px; }
   .show__stage { margin-top: 0; }
   .show__nav { display: none; } /* на телефоне листают пальцем */
   .show__lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* название крупно написано над машиной */
-  .show__tab { min-height: 58px; }
+  .show__tab { min-height: 58px; } .show__ic { margin-block: 5px; } .show__ic--car { margin-block: 0; height: 32px; width: min(84px, 100%); aspect-ratio: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .show__head.is-swap > * { animation: none; } .show__thumb, .budget__bars i { transition: none; } }
 
@@ -970,7 +970,6 @@ body { font-size: 16.5px; }
 .show__name { font: 800 clamp(32px, 4vw, 54px)/1.02 var(--font-d); letter-spacing: -.05em; } .show__info { font-weight: 600; }
 .show__track { padding-inline: 14%; padding-block: 3.5% 4.5%; }
 .show__tabs { box-shadow: 0 12px 26px -18px rgba(10, 36, 56, .8); }
-.show__ic--car { --car: #7f97a8 !important; }
 .finder__side { position: relative; }
 .budget__sum { font: 800 clamp(30px, 2.7vw, 38px)/1.1 var(--font-d); letter-spacing: -.045em; }
 /* бюджет — горный хребет: чем больше машин по этой цене, тем выше пик */
