@@ -3,17 +3,18 @@
    data-car — настройки машины, data-move — характер движения:
      drive — приехала справа, при прокрутке уезжает влево;  climb — то же, но в гору;
      turn  — сначала поворачивается вокруг себя, потом уезжает;  road — подъезжает издалека по дороге, уезжает мимо зрителя;
-     pass  — для блоков ниже: въезжает справа, постоит посередине и уезжает влево, всё — от прокрутки. */
+     pass  — для блоков ниже: въезжает справа, постоит посередине и уезжает влево, всё — от прокрутки;
+             остановилась — моргает фарами и на ней завязывается бант. */
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), inOut = (t) => t * t * (3 - 2 * t), outCubic = (t) => 1 - (1 - t) ** 3;
-let lib; const load = () => lib || (lib = import('./car3d.js?v=3'));
+let lib; const load = () => lib || (lib = import('./car3d.js?v=4'));
 const top0 = (e) => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
 const left0 = (e) => { let x = 0; for (; e; e = e.offsetParent) x += e.offsetLeft; return x; };
 
 function run(box) {
   const o = JSON.parse(box.dataset.car), move = box.dataset.move || 'drive', hero = move !== 'pass', yaw = o.yaw ?? 0.6, view = o.view || 5.6;
   const slope = move === 'climb' ? +(box.dataset.slope || 9) * Math.PI / 180 : 0;
-  let c3 = null, begun = false, came = 1, pos = 0, vel = 0, raf = 0, last = 0, t0 = 0, path = 0, G = null;
+  let c3 = null, begun = false, came = 1, pos = 0, vel = 0, raf = 0, last = 0, t0 = 0, path = 0, G = null, shown = false;
   const MS = move === 'road' ? 4000 : 3600;
   const LAG = 0.75, TOP = hero ? (move === 'turn' ? 0.29 : 0.4) : 0.15;   // запаздывание за прокруткой (с) и предел скорости (доля пути в секунду)
   const measure = () => { const vw = document.documentElement.clientWidth; G = { vw, vh: innerHeight, w: box.offsetWidth, h: box.offsetHeight, x: left0(box), y: top0(box) }; G.px = G.w / view; };
@@ -34,10 +35,14 @@ function run(box) {
       }
       box.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(slope * 180 / Math.PI).toFixed(2)}deg) scale(${s.toFixed(4)})`;
     } else {
-      const a = 1 - Math.sin(clamp((pos - 0.04) / 0.42) * Math.PI / 2), b = Math.pow(clamp((pos - 0.57) / 0.42), 1.5);
+      const a = 1 - Math.sin(clamp((pos - 0.02) / 0.32) * Math.PI / 2), b = Math.pow(clamp((pos - 0.57) / 0.42), 1.5);
       x = a * (G.vw - G.x + 20) - b * (G.x + G.w + 20); roll = -x / G.px; turn = Math.max(inOut(a), clamp(b * 3)); to = b > 0 ? 0 : 0.05;
       // стоит посередине — медленно поворачивается вслед за прокруткой
       box.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+    }
+    if (!hero && begun) {
+      if (!shown && pos > 0.31 && pos < 0.7) { shown = true; if (c3) c3.present(); }
+      else if (shown && (pos < 0.12 || pos > 0.95)) { shown = false; if (c3) c3.hide(); }   // уехала за край — в следующий раз всё повторится
     }
     if (c3) c3.follow(turn, roll, to);
     box.style.visibility = Math.abs(x) > G.vw + G.w ? 'hidden' : '';
@@ -58,7 +63,7 @@ function run(box) {
   const kick = () => { if (begun && !raf) { last = performance.now(); wake(); } };
   const make = async () => {
     const m = await load(); let k = await m.createCar(box, { ...o, view, yaw, onLost: () => { c3 = null; } });
-    k.face(yaw); c3 = k; if (begun) place();
+    k.face(yaw); if (!hero && !calm && !shown) k.hide(); c3 = k; if (begun) place();
   };
   const begin = () => {
     if (begun) return; begun = true; measure(); pos = target();
