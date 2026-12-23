@@ -1,6 +1,6 @@
-/* 3D-машина (three.js): своя модель, без логотипов и без сходства с конкретной маркой.
-   Один движок, пять кузовов: suv, coupe, box, gt, sedan (см. SPECS). Какой ставить — решает script.js.
-   Рисуется поверх SVG-машины; нет WebGL или библиотека не загрузилась — остаётся SVG (не удалять).
+/* 3D-машины Everest Auto (three.js): своя модель, без логотипов. Только для этого сайта.
+   trek — внедорожник первого экрана (по мотивам Deepal G318), box — машина с бантом во вручении.
+   Какой ставить — data-car в index.html. Нет WebGL или библиотека не загрузилась — остаётся картинка.
    Метры; перёд машины смотрит в сторону −x, земля y = 0. */
 import * as THREE from 'three';
 import { mergeVertices, mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -52,53 +52,33 @@ const C = (...n) => { const a = []; for (let i = 0; i < n.length; i += 2) a.push
 // lo/hi — нижний и верхний край выреза: [метры от середины вдоль бампера, высота]
 const LOW = C(0, 0.935, 0.12, 0.985, 0.3, 0.965, 0.62, 0.968, 1, 1), UP = C(0, 1, 0.35, 0.968, 0.7, 0.95, 1, 0.915);
 const SPECS = {
-  // городской кроссовер: высокий капот, большая решётка-«кристаллы», двухэтажная оптика
-  suv: {
-    HL: 2.34, HW: 0.96, WF: -1.42, WR: 1.36, WY: 0.385, ARCH: 0.44, clad: 0.05, sill: 0.14, flare: 0.03, hood: 0.022, hoodW: 0.7, sweepF: 0.32, sweepR: 0.2, grip: 0.045, sillTrim: 1, endBlack: 0.46, gloss: 1,
-    bot: C(-2.34, 0.33, -1.9, 0.32, -1, 0.25, 1, 0.25, 1.9, 0.34, 2.34, 0.4), top: C(-2.34, 0.95, -2.1, 1.0, -1.6, 1.055, -1.1, 1.085, 0, 1.09, 1.2, 1.12, 2, 1.15, 2.34, 1.13),
-    crease: C(-2.34, 0.8, -1.6, 0.86, 0, 0.885, 1.2, 0.92, 2, 0.965, 2.34, 0.97), half: C(-2.34, 0.84, -2, 0.915, -1.4, 0.945, 0, 0.93, 1.4, 0.955, 1.95, 0.93, 2.34, 0.85),
-    nose: C(0, 0.12, 0.2, 0.03, 0.4, 0, 0.72, 0.01, 0.88, 0.05, 1, 0.12), tail: C(0, 0.16, 0.25, 0.05, 0.5, 0, 0.74, 0.02, 1, 0.1), low: LOW, up: UP,
-    roof: C(-1.2, 1.42, -0.45, 1.65, 0.1, 1.7, 0.8, 1.69, 1.5, 1.64, 2.3, 1.55), cab: { x0b: -1.22, x0t: -0.42, x1b: 2.22, x1t: 1.86, zb: 0.875, zt: 0.66 },
-    win: { a: 0.08, d: 0.3, kick: 0.12 }, doors: [-0.84, 0.3, 1.32], mirror: [-0.68, 1.2, 0.955], rails: [-0.15, 1.6, 0.58, 0.095], fin: 1.55, wing: [1.84, 1.575, 0.58, 0.13], seat: [-0.02, 0.96, 0.97], bowAt: [0.35, 1], pipes: [[0.375, 0.55]],
-    wheel: { n: 5, face: [C(0.16, -0.03, 1, -0.088, 1, -0.05, 0.46, -0.008, 0.46, 0.008, 1, 0.05, 1, 0.088, 0.16, 0.03)], web: C(0.18, -0.012, 1, -0.022, 1, 0.022, 0.18, 0.012) },
-    F: { plate: 0.47,
-      black: [C(0, 0.1, 1.44, 0.1, 1.44, 0.43, 1.0, 0.41, 0.74, 0.375, 0, 0.375)],
+  // экспедиционный внедорожник: закрытый нос, фары-скобы, силовой бампер, платформа с прожекторами
+  trek: {
+    HL: 2.27, HW: 0.99, fend: 0.012, WF: -1.42, WR: 1.38, WY: 0.44, ARCH: 0.492, clad: 0.085, sill: 0.17, flare: 0.065, hips: 0.03, hood: 0.036, hoodW: 0.68, sweepF: 0.14, sweepP: 4, sweepR: 0.09, grip: 0.045, endBlack: 0.6, R: 0.06, step: 1, tint: 0.24,
+    sculpt: [[0.36, 0.2, -0.034], [0.74, 0.08, 0.012]],
+    bot: C(-2.27, 0.52, -1.9, 0.48, -1, 0.39, 1, 0.39, 1.85, 0.5, 2.27, 0.54), top: C(-2.27, 1.2, -2.1, 1.235, -1.6, 1.262, -1.1, 1.275, 0, 1.265, 1.2, 1.285, 2, 1.31, 2.27, 1.3),
+    crease: C(-2.27, 1.07, -1.6, 1.09, 0, 1.095, 1.2, 1.11, 2, 1.12, 2.27, 1.12), half: C(-2.27, 0.935, -2, 0.955, -1.4, 0.965, 0, 0.95, 1.4, 0.97, 1.9, 0.955, 2.27, 0.92),
+    nose: C(0, 0.08, 0.2, 0.01, 0.4, 0, 0.72, 0.005, 0.9, 0.025, 1, 0.07), tail: C(0, 0.08, 0.25, 0.01, 0.5, 0, 0.8, 0.015, 1, 0.05), low: C(0, 0.955, 0.12, 0.985, 0.4, 0.98, 0.8, 0.988, 1, 1), up: C(0, 1, 0.3, 0.975, 0.7, 0.955, 1, 0.93),
+    roof: C(-1.0, 1.72, -0.5, 1.875, 0, 1.915, 0.8, 1.915, 1.6, 1.89, 2.3, 1.84), cab: { x0b: -1.12, x0t: -0.55, x1b: 2.21, x1t: 1.98, zb: 0.89, zt: 0.735, tp: 0.06, bow: 0.08, pf: 1.05 },
+    win: { a: 0.06, d: 0.3, kick: 0.12, eave: 0.13, belt: 0.055, trim: 'black' }, doors: [-0.78, 0.3, 1.3], mirror: [-0.64, 1.41, 1.0], mirrorMat: 'gloss', seat: [0.0, 1.11, 1.04], bowAt: [0.35, 1], pano: 0.8, rw: [0.26, 0.88],
+    deckRack: [-0.46, 1.62, 0.66], spare: [2.25, 1.1], armor: 1,
+    wheel: { n: 5, rim: 0.25, block: 1, face: [C(0.16, -0.036, 0.52, -0.036, 1, -0.125, 1, -0.052, 0.62, -0.006, 0.62, 0.006, 1, 0.052, 1, 0.125, 0.52, 0.036, 0.16, 0.036)], web: C(0.18, -0.014, 1, -0.03, 1, 0.03, 0.18, 0.014) },
+    F: { plate: 0.665,
+      black: [C(0, 0.1, 1.44, 0.1, 1.44, 0.76, 0.98, 0.76, 0.8, 0.78, 0.62, 0.83, 0, 0.83)],
       holes: [
-        { type: 'grille', lo: C(0, 0.545, 0.35, 0.55, 0.6, 0.62), hi: C(0, 0.83, 0.4, 0.83, 0.68, 0.815), gems: [13, 8, 0.017], depth: 0.045, edge: 'chrome', edgeR: 0.006 },
-        { type: 'lamp', lo: C(0.75, 0.77, 0.95, 0.8, 1.2, 0.85), hi: C(0.74, 0.84, 0.95, 0.87, 1.23, 0.895), eyes: [[0.18, 0.5, 0.021], [0.4, 0.5, 0.021], [0.62, 0.5, 0.019]] },
-        { type: 'vent', lo: C(0.8, 0.46, 0.98, 0.47), hi: C(0.83, 0.68, 0.96, 0.7), bars: 3, edge: 'chrome', edgeR: 0.004 },
-        { type: 'grille', lo: C(0, 0.385, 0.62, 0.395), hi: C(0, 0.43, 0.6, 0.445), bars: 2, depth: 0.04 }],
-      lights: [{ p: C(0.74, 0.857, 0.95, 0.886, 1.24, 0.91), r: 0.008 }, { p: C(0.79, 0.45, 0.83, 0.6, 0.835, 0.7), r: 0.006 }],
-      trims: [{ p: C(0, 0.35, 0.4, 0.35, 0.62, 0.385), w: 0.03 }], seams: [C(0, 0.9, 0.6, 0.905, 1.0, 0.935)], dots: C(0.3, 0.49, 0.72, 0.52) },
-    B: { plate: 0.72,
-      black: [C(0, 0.1, 1.44, 0.1, 1.44, 0.5, 0.95, 0.52, 0.6, 0.47, 0, 0.47)],
-      holes: [{ type: 'tail', lo: C(0, 0.945, 0.6, 0.95, 1.2, 0.93), hi: C(0, 0.995, 0.6, 1.0, 0.8, 1.03, 1.22, 1.03), leds: [46, 0.25, 0.75], depth: 0.03 }, { type: 'vent', lo: C(0.9, 0.52, 1.12, 0.54), hi: C(0.9, 0.56, 1.12, 0.6), leds: [6, 0.2, 0.8], depth: 0.02 }],
-      lights: [{ p: C(0.66, 1.018, 0.85, 1.04, 1.22, 1.04), r: 0.005 }], trims: [{ p: C(0, 0.4, 0.4, 0.4, 0.55, 0.44), w: 0.03 }], seams: [C(0, 0.6, 0.62, 0.61, 0.7, 0.68, 0.69, 0.94), C(0, 0.86, 0.3, 0.86, 0.33, 0.62)], dots: C(0.3, 0.54, 0.72, 0.56) },
+        { type: 'grille', lo: C(0, 1.045, 0.56, 1.045), hi: C(0, 1.075, 0.57, 1.075), bars: 1, barMat: 'chrome', depth: 0.03, edge: 'gloss', edgeR: 0.004 },
+        { type: 'lamp', lo: C(0.7, 0.895, 0.86, 0.91, 1.02, 0.925), hi: C(0.7, 1.095, 0.86, 1.095, 1.03, 1.09), eyes: [[0.5, 0.67, 0.028], [0.5, 0.33, 0.028]], depth: 0.055, n: 14, edge: 'gloss', edgeR: 0.009 },
+        { type: 'grille', lo: C(0, 0.765, 0.56, 0.765), hi: C(0, 0.86, 0.5, 0.86, 0.6, 0.83), bars: 3, barMat: 'gloss', depth: 0.05 },
+        { type: 'grille', lo: C(0, 0.535, 0.5, 0.535), hi: C(0, 0.715, 0.5, 0.715), bars: 5, barMat: 'gloss', depth: 0.05 }],
+      lights: [{ p: C(0.715, 1.076, 0.86, 1.078, 1, 1.074), r: 0.0095, off: -0.004 }, { p: C(0.715, 0.912, 0.86, 0.928, 0.975, 0.944), r: 0.0095, off: -0.004 }, { p: C(0.975, 0.944, 0.985, 0.99), r: 0.009, off: -0.004 }, { p: C(0.965, 1.015, 1.02, 1.017), r: 0.006, off: -0.002 }, { p: C(0.965, 1.04, 1.02, 1.041), r: 0.006, off: -0.002 }],
+      seams: [C(0, 1.135, 0.9, 1.135)], dots: [] },
+    B: { plate: 0.665,
+      black: [C(0, 0.1, 1.44, 0.1, 1.44, 0.74, 0.9, 0.74, 0, 0.74)],
+      holes: [{ type: 'tail', lo: C(0.72, 0.9, 0.95, 0.91), hi: C(0.72, 1.12, 0.95, 1.12), leds: [4, 0.1, 0.9], depth: 0.035, n: 10 }],
+      lights: [{ p: C(0.72, 1.11, 0.95, 1.11), r: 0.008 }, { p: C(0.72, 0.91, 0.95, 0.92), r: 0.008 }], seams: [C(0.68, 0.76, 0.68, 1.26), C(0, 0.78, 0.68, 0.78)], dots: [] },
   },
-  // кроссовер-купе: низкая покатая крыша, гладкий «электрический» нос, лента огней
-  coupe: {
-    HL: 2.33, HW: 0.96, fend: 0.028, WF: -1.44, WR: 1.42, WY: 0.38, ARCH: 0.435, clad: 0.032, sill: 0.13, flare: 0.036, hood: 0.02, hoodW: 0.66, sweepF: 0.4, sweepP: 2.2, sweepR: 0.24, grip: 0.04, sillTrim: 1, endBlack: 0.46, gloss: 1,
-    bot: C(-2.33, 0.31, -1.9, 0.3, -1, 0.235, 1, 0.235, 1.9, 0.33, 2.33, 0.4), top: C(-2.33, 0.82, -2.1, 0.89, -1.6, 0.985, -1.1, 1.04, 0, 1.055, 1.2, 1.1, 2, 1.14, 2.33, 1.12),
-    crease: C(-2.33, 0.7, -1.6, 0.81, 0, 0.84, 1.2, 0.9, 2, 0.97, 2.33, 0.98), half: C(-2.33, 0.82, -2, 0.91, -1.4, 0.95, 0, 0.925, 1.4, 0.965, 1.95, 0.935, 2.33, 0.84),
-    nose: C(0, 0.1, 0.2, 0.02, 0.4, 0, 0.72, 0.04, 0.88, 0.1, 1, 0.18), tail: C(0, 0.2, 0.25, 0.07, 0.55, 0, 0.78, 0, 1, 0.07), low: LOW, up: UP,
-    roof: C(-1.3, 1.36, -0.45, 1.57, 0.05, 1.615, 0.6, 1.595, 1.3, 1.49, 2.25, 1.24), cab: { x0b: -1.32, x0t: -0.42, x1b: 2.24, x1t: 1.5, zb: 0.875, zt: 0.64, pr: 1.15 },
-    win: { a: 0.05, d: 0.2, kick: 0.1, eave: 0.11, trim: 'gloss' }, doors: [-0.88, 0.28, 1.3], mirror: [-0.74, 1.16, 0.95], fin: 1.35, wing: [2.12, 1.2, 0.62, 0.12], wingMat: 'gloss', seat: [-0.04, 0.9, 0.9, 0.9], bowAt: [0.25, 1], rw: [0.18, 0.93], fins: [0.18, 0.4],
-    wheel: { n: 5, face: [C(0.16, -0.036, 0.7, -0.05, 1, -0.115, 1, -0.02, 0.62, -0.004, 0.5, 0.012, 0.16, 0.03)], back: [C(0.16, -0.04, 1, -0.12, 1, 0.075, 0.16, 0.04)] },
-    F: { plate: 0.44,
-      black: [C(0, 0.1, 1.44, 0.1, 1.44, 0.41, 1.0, 0.4, 0.7, 0.36, 0, 0.36)],
-      holes: [
-        { type: 'lamp', lo: C(0.6, 0.6, 0.85, 0.63, 1.1, 0.7), hi: C(0.6, 0.655, 0.85, 0.7, 1.12, 0.755), eyes: [[0.14, 0.5, 0.019], [0.36, 0.5, 0.021], [0.6, 0.5, 0.021]] },
-        { type: 'grille', lo: C(0, 0.37, 0.6, 0.38), hi: C(0, 0.52, 0.5, 0.525, 0.62, 0.5), bars: 5, depth: 0.05, barR: 0.005 },
-        { type: 'vent', lo: C(0.78, 0.42, 0.93, 0.44), hi: C(0.86, 0.56, 0.98, 0.585), bars: 2, depth: 0.04 }],
-      lights: [{ p: C(0, 0.742, 0.5, 0.75, 0.9, 0.785, 1.2, 0.81), r: 0.009 }, { p: C(0.6, 0.672, 0.85, 0.715, 1.12, 0.77), r: 0.004 }],
-      trims: [{ p: C(0, 0.345, 0.45, 0.345, 0.72, 0.375), m: 'copper', w: 0.014 }, { p: C(0.77, 0.42, 0.85, 0.565), m: 'copper', r: 0.005 }], seams: [C(0, 0.795, 0.5, 0.805, 0.85, 0.84), C(0, 0.57, 0.52, 0.57, 0.6, 0.6)], dots: C(0.3, 0.6, 0.74, 0.52) },
-    B: { plate: 0.66,
-      black: [C(0, 0.1, 1.44, 0.1, 1.44, 0.5, 0.95, 0.54, 0.55, 0.5, 0, 0.5)],
-      holes: [{ type: 'tail', lo: C(0, 0.92, 0.6, 0.925, 1.2, 0.9), hi: C(0, 0.955, 0.6, 0.965, 1.24, 0.965), leds: [60, 0.2, 0.8], depth: 0.025 }],
-      lights: [{ p: C(0.9, 0.56, 1.1, 0.57), r: 0.006 }], trims: [{ p: C(0, 0.42, 0.4, 0.42, 0.6, 0.47), m: 'copper', w: 0.014 }], seams: [C(0, 0.56, 0.6, 0.57, 0.68, 0.64, 0.67, 0.91), C(0, 0.8, 0.3, 0.8, 0.33, 0.56)], dots: C(0.3, 0.58, 0.72, 0.6) },
-  },
-  // рамный внедорожник: прямые линии, широкие арки, багажник с фарами на крыше, запаска
   box: {
+    tint: 0.5,
     HL: 2.3, HW: 0.985, WF: -1.42, WR: 1.4, WY: 0.435, ARCH: 0.5, clad: 0.085, sill: 0.15, flare: 0.05, hood: 0.03, hoodW: 0.74, sweepF: 0.13, sweepP: 3.4, sweepR: 0.08, grip: 0.05, endBlack: 0.56, R: 0.07, step: 1,
     bot: C(-2.3, 0.5, -1.9, 0.46, -1, 0.36, 1, 0.36, 1.9, 0.47, 2.3, 0.52), top: C(-2.3, 1.13, -2.1, 1.165, -1.6, 1.19, -1.1, 1.2, 0, 1.2, 1.2, 1.21, 2, 1.22, 2.3, 1.21),
     crease: C(-2.3, 0.99, -1.6, 1.02, 0, 1.025, 1.2, 1.03, 2, 1.04, 2.3, 1.04), half: C(-2.3, 0.9, -2, 0.935, -1.4, 0.945, 0, 0.94, 1.4, 0.945, 1.95, 0.935, 2.3, 0.915),
@@ -119,53 +99,7 @@ const SPECS = {
       holes: [{ type: 'tail', lo: C(0.78, 0.76, 0.92, 0.76), hi: C(0.78, 1.12, 0.92, 1.12), leds: [3, 0.1, 0.9], depth: 0.03, n: 8 }],
       lights: [{ p: C(0.76, 0.57, 0.92, 0.575), r: 0.007 }], seams: [C(0.72, 0.66, 0.72, 1.2), C(0, 0.66, 0.72, 0.66)], dots: C(0.4, 0.61, 0.66, 0.615) },
   },
-  // низкий электрический гран-туризмо: длинный нос, крыша каплей, аэродиски, лидар
-  gt: {
-    HL: 2.46, HW: 0.98, fend: 0.045, WF: -1.52, WR: 1.5, WY: 0.375, ARCH: 0.412, clad: 0, sill: 0.1, flare: 0.045, hood: 0.026, hoodW: 0.64, sweepF: 0.3, sweepP: 2.6, sweepR: 0.26, grip: 0.035, endBlack: 0.4, gloss: 1, sillTrim: 1,
-    bot: C(-2.46, 0.25, -1.95, 0.235, -1, 0.17, 1, 0.17, 1.95, 0.26, 2.46, 0.34), top: C(-2.46, 0.67, -2.25, 0.78, -1.85, 0.885, -1.2, 0.94, 0, 0.95, 1.2, 0.995, 2, 1.02, 2.46, 0.99),
-    crease: C(-2.46, 0.56, -1.7, 0.7, 0, 0.745, 1.2, 0.81, 2, 0.87, 2.46, 0.86), half: C(-2.46, 0.82, -2.1, 0.92, -1.5, 0.96, 0, 0.93, 1.5, 0.985, 2.05, 0.955, 2.46, 0.86),
-    nose: C(0, 0.06, 0.2, 0, 0.4, 0.01, 0.72, 0.07, 0.88, 0.13, 1, 0.22), tail: C(0, 0.2, 0.25, 0.08, 0.55, 0.01, 0.78, 0, 1, 0.06), low: C(0, 0.93, 0.1, 0.98, 0.32, 0.95, 0.62, 0.955, 1, 1), up: C(0, 1, 0.35, 0.962, 0.7, 0.94, 1, 0.9),
-    roof: C(-1.3, 1.2, -0.5, 1.4, 0.05, 1.445, 0.6, 1.435, 1.3, 1.34, 2.3, 1.09), cab: { x0b: -1.38, x0t: -0.42, x1b: 2.3, x1t: 1.42, zb: 0.87, zt: 0.62, pr: 1.1, tp: 0.16 },
-    win: { a: 0.04, d: 0.22, kick: 0.12, eave: 0.095, belt: 0.045, trim: 'gloss' }, doors: [-0.9, 0.3, 1.32], mirror: [-0.76, 1.05, 0.95], mirrorMat: 'gloss', lidar: -0.32, wing: [2.22, 1.05, 0.6, 0.13], wingMat: 'gloss', seat: [-0.02, 0.75, 0.86, 0.88], bowAt: [0.25, 0.95], rw: [0.14, 0.94], fins: [0.15, 0.34, 0.53],
-    wheel: { n: 7, face: [C(0.2, -0.026, 0.6, -0.05, 1, -0.112, 1, -0.02, 0.6, -0.004, 0.2, 0.012)], back: [C(0.16, -0.036, 1, -0.115, 1, 0.09, 0.16, 0.036)] },
-    F: { plate: 0.36,
-      black: [C(0, 0.1, 1.44, 0.1, 1.44, 0.31, 1.0, 0.3, 0.66, 0.285, 0, 0.285)],
-      holes: [
-        { type: 'lamp', lo: C(0.66, 0.5, 0.9, 0.53, 1.12, 0.6), hi: C(0.66, 0.54, 0.9, 0.59, 1.14, 0.645), eyes: [[0.12, 0.5, 0.015], [0.3, 0.5, 0.017], [0.5, 0.5, 0.017], [0.7, 0.5, 0.015]], depth: 0.04 },
-        { type: 'grille', lo: C(0, 0.295, 0.62, 0.3), hi: C(0, 0.41, 0.5, 0.415, 0.66, 0.4), gems: [16, 4, 0.01], depth: 0.05 },
-        { type: 'vent', lo: C(0.8, 0.32, 0.98, 0.34), hi: C(0.85, 0.45, 1.0, 0.475), bars: 2, depth: 0.05, edge: 'gloss' }],
-      lights: [{ p: C(0, 0.565, 0.4, 0.572, 0.8, 0.6, 1.16, 0.675), r: 0.008 }, { p: C(0.79, 0.32, 0.85, 0.46), r: 0.005 }],
-      trims: [{ p: C(0, 0.27, 0.5, 0.27, 0.8, 0.295), m: 'gloss', r: 0.012, off: 0.02 }], seams: [C(0, 0.62, 0.5, 0.632, 0.8, 0.68), C(0, 0.46, 0.5, 0.465, 0.63, 0.5)], dots: C(0.3, 0.48, 0.74, 0.44) },
-    B: { plate: 0.56,
-      black: [C(0, 0.1, 1.44, 0.1, 1.44, 0.4, 0.95, 0.45, 0.55, 0.42, 0, 0.42)],
-      holes: [{ type: 'tail', lo: C(0, 0.8, 0.6, 0.805, 1.24, 0.78), hi: C(0, 0.835, 0.6, 0.84, 1.26, 0.845), leds: [70, 0.15, 0.85], depth: 0.025 }],
-      lights: [{ p: C(0.88, 0.47, 1.1, 0.48), r: 0.006 }], seams: [C(0, 0.47, 0.6, 0.48, 0.66, 0.55, 0.65, 0.79), C(0, 0.68, 0.3, 0.68, 0.33, 0.47)], dots: C(0.3, 0.49, 0.72, 0.52) },
-  },
-  // седан: три объёма, широкая решётка с ламелями, хром по стёклам, две трубы
-  sedan: {
-    HL: 2.4, HW: 0.945, fend: 0.02, WF: -1.45, WR: 1.4, WY: 0.355, ARCH: 0.4, clad: 0, sill: 0.07, flare: 0.03, hood: 0.022, hoodW: 0.66, sweepF: 0.38, sweepP: 2.3, sweepR: 0.26, grip: 0.035, sillTrim: 1, endBlack: 0.38, deck: 1, gloss: 1,
-    bot: C(-2.4, 0.26, -1.95, 0.24, -1, 0.18, 1, 0.18, 1.95, 0.27, 2.4, 0.33), top: C(-2.4, 0.76, -2.2, 0.81, -1.7, 0.885, -1.15, 0.94, 0, 0.955, 1.2, 0.995, 1.9, 1.02, 2.4, 1.01),
-    crease: C(-2.4, 0.63, -1.6, 0.73, 0, 0.77, 1.2, 0.82, 2, 0.87, 2.4, 0.87), half: C(-2.4, 0.8, -2.05, 0.89, -1.45, 0.925, 0, 0.91, 1.4, 0.935, 1.95, 0.905, 2.4, 0.82),
-    nose: C(0, 0.09, 0.2, 0.01, 0.4, 0, 0.72, 0.04, 0.88, 0.09, 1, 0.16), tail: C(0, 0.16, 0.25, 0.05, 0.5, 0.01, 0.8, 0, 1, 0.05), low: LOW, up: UP,
-    roof: C(-1.2, 1.22, -0.45, 1.4, 0.1, 1.45, 0.6, 1.435, 1.1, 1.36, 1.9, 1.12), cab: { x0b: -1.3, x0t: -0.42, x1b: 1.98, x1t: 1.05, zb: 0.84, zt: 0.61, pr: 1.05, tp: 0.14 },
-    win: { a: 0.03, d: 0.16, kick: 0.12, eave: 0.09, belt: 0.045 }, doors: [-0.84, 0.26, 1.24], mirror: [-0.7, 1.06, 0.92], fin: 1.0, wing: [2.23, 1.0, 0.56, 0.05], seat: [-0.04, 0.76, 0.84, 0.78], bowAt: [0.2, 0.95], rw: [0.12, 0.93], pipes: [[0.325, 0.58]],
-    wheel: { n: 10, face: [C(0.2, -0.013, 1, -0.03, 1, 0.012, 0.2, 0.013)], back: [C(0.2, -0.016, 1, -0.034, 1, 0.02, 0.2, 0.016)] },
-    F: { plate: 0.385,
-      black: [C(0, 0.1, 1.44, 0.1, 1.44, 0.29, 1.0, 0.285, 0.66, 0.27, 0, 0.27)],
-      holes: [
-        { type: 'grille', lo: C(0, 0.44, 0.36, 0.445, 0.54, 0.5), hi: C(0, 0.655, 0.4, 0.655, 0.62, 0.645), bars: 7, barMat: 'chrome', barR: 0.0045, depth: 0.05, edge: 'chrome', edgeR: 0.007 },
-        { type: 'lamp', lo: C(0.67, 0.59, 0.9, 0.615, 1.16, 0.68), hi: C(0.67, 0.655, 0.9, 0.69, 1.18, 0.735), eyes: [[0.16, 0.5, 0.02], [0.38, 0.5, 0.022], [0.6, 0.5, 0.02]] },
-        { type: 'grille', lo: C(0, 0.285, 0.55, 0.29), hi: C(0, 0.325, 0.55, 0.33), bars: 1, depth: 0.04 },
-        { type: 'vent', lo: C(0.74, 0.31, 0.96, 0.325), hi: C(0.8, 0.45, 0.98, 0.475), bars: 3, depth: 0.045, edge: 'gloss' }],
-      lights: [{ p: C(0.67, 0.665, 0.9, 0.7, 1.19, 0.747), r: 0.007 }, { p: C(0.67, 0.665, 0.7, 0.62, 0.78, 0.6), r: 0.005 }],
-      trims: [{ p: C(0.74, 0.31, 0.8, 0.455), r: 0.006 }], seams: [C(0, 0.72, 0.5, 0.732, 0.85, 0.765)], dots: C(0.32, 0.42, 0.7, 0.45) },
-    B: { plate: 0.68,
-      black: [C(0, 0.1, 1.44, 0.1, 1.44, 0.3, 0.95, 0.36, 0.55, 0.39, 0, 0.39)],
-      holes: [{ type: 'tail', lo: C(0, 0.81, 0.5, 0.815, 0.62, 0.79, 1.22, 0.79), hi: C(0, 0.84, 0.5, 0.845, 0.62, 0.88, 1.24, 0.885), leds: [48, 0.2, 0.8], depth: 0.028 }],
-      lights: [{ p: C(0.86, 0.4, 1.08, 0.41), r: 0.006 }], trims: [{ p: C(0, 0.35, 0.4, 0.35, 0.5, 0.37), w: 0.02 }], seams: [C(0, 0.53, 0.6, 0.54, 0.66, 0.6, 0.65, 0.78), C(0.65, 0.9, 0.65, 1.02), C(0, 0.75, 0.3, 0.75, 0.33, 0.56)], dots: C(0.3, 0.46, 0.72, 0.48) },
-  },
 };
-
 
 const TC = 0.7;                                    // ряд сетки, по которому идёт острая линия борта
 function shape(S) {
@@ -174,7 +108,9 @@ function shape(S) {
   const yAt = (x, t) => t < TC ? mix(c.bot(x), c.crease(x), t / TC) : mix(c.crease(x), c.top(x), (t - TC) / (1 - TC));
   const tAt = (x, y) => { const k = c.crease(x); return y < k ? TC * (y - c.bot(x)) / (k - c.bot(x)) : TC + (1 - TC) * (y - k) / (c.top(x) - k); };
   const prof = (t) => t < TC ? c.low(t / TC) : c.up((t - TC) / (1 - TC));
-  const flare = (x, y, t) => S.flare * Math.max(gauss(Math.hypot(x - WF, y - WY) - A - 0.03, 0.13), gauss(Math.hypot(x - WR, y - WY) - A - 0.03, 0.15)) * smooth(1, 0.72, t);
+  const doors = (x) => smooth(WF + A - 0.05, WF + A + 0.4, x) * smooth(WR - A + 0.05, WR - A - 0.4, x);
+  const relief = (x, t) => { let z = 0; for (const [t0, w, d] of S.sculpt || []) z += d * gauss(t - t0, w) * doors(x); return z + (S.hips || 0) * gauss(x - WR, 0.55) * gauss(t - 0.84, 0.2); };
+  const flare = (x, y, t) => relief(x, t) + S.flare * Math.max(gauss(Math.hypot(x - WF, y - WY) - A - 0.03, 0.13), gauss(Math.hypot(x - WR, y - WY) - A - 0.03, 0.15)) * smooth(1, 0.72, t);
   const deform = (u, t, r) => {
     let x = u * HL; const a = Math.abs(r);
     const wf = smooth(-0.5, -1, u), wr = smooth(0.6, 1, u);
@@ -197,7 +133,7 @@ function shape(S) {
   const skin = (e, s, y, off = 0) => {
     const p = new THREE.Vector3(...raw(e, s, y)), d = 0.006;
     const a = new THREE.Vector3(...raw(e, s + d, y)).sub(new THREE.Vector3(...raw(e, s - d, y))), b = new THREE.Vector3(...raw(e, s, y + d)).sub(new THREE.Vector3(...raw(e, s, y - d)));
-    const n = a.cross(b).normalize(); if (n.x * e + n.z * Math.sign(s) * 0.6 < 0) n.negate();
+    const n = a.cross(b).normalize(); if (n.x * e + n.z * Math.sign(s) * 0.6 + (y > c.crease(e * HL) ? n.y * 0.8 : 0) < 0) n.negate();
     return { p: p.addScaledVector(n, off), n };
   };
   const sideZ = (px, y) => { // учитываем, что к носу и корме борт загибается внутрь
@@ -237,7 +173,7 @@ function shape(S) {
   return { ...c, S, HL, HW, H, R, deform, skin, sideZ, cabin, cabinZ, screenX, ring, base, yAt, x0, x1 };
 }
 const SMALL = matchMedia('(max-width: 700px)').matches; // на телефоне машина мельче — и сетка легче
-const bodyGeo = (G) => shell(2 * G.HL, G.H, 2 * G.HW, G.R, SMALL ? [112, 30, 36] : [150, 40, 48], G.deform);
+const bodyGeo = (G) => shell(2 * G.HL, G.H, 2 * G.HW, G.R, SMALL ? [120, 36, 38] : [210, 60, 60], G.deform);
 const cabinGeo = (G) => shell(3.4, 0.64, 1.72, 0.085, SMALL ? [76, 21, 32] : [100, 28, 42], G.cabin);
 
 /* ---------- «раскраска» кузова: красный — чёрный пластик, зелёный — вырез под фары и решётки, синий — швы; красный + синий — серебристая отделка ---------- */
@@ -275,16 +211,17 @@ const sideMap = (S, G) => canvasMap(2048, 512, -2.6, 2.6, 0, 1.3, (g) => {
   g.fillStyle = BLACK; g.beginPath();
   for (const x of [WF, WR]) { g.moveTo(x + A + k, WY); g.arc(x, WY, A + k, 0, 7); g.closePath(); }
   const sill = (x) => G.bot(x) + S.sill;
-  g.moveTo(-2.6, 0); for (let x = -2.6; x <= 2.6; x += 0.05) g.lineTo(x, sill(x)); g.lineTo(2.6, 0); g.closePath(); g.fill('nonzero');
+  g.fill(); g.beginPath(); g.moveTo(-2.6, 0); for (let x = -2.6; x <= 2.6; x += 0.05) g.lineTo(x, sill(x)); g.lineTo(2.6, 0); g.closePath(); g.fill('nonzero');
   const [d1, d2, d3] = S.doors, lo = (x) => sill(x) + 0.004;
   line(g, (c) => { c.moveTo(d1 + 0.02, 1.25); c.bezierCurveTo(d1, 1, d1 - 0.03, 0.75, d1 + 0.02, lo(d1)); });
   line(g, (c) => { c.moveTo(d2 + 0.03, 1.25); c.bezierCurveTo(d2 + 0.03, 1, d2 + 0.01, 0.65, d2 - 0.01, lo(d2)); });
   line(g, (c) => { c.moveTo(d3, 1.25); c.bezierCurveTo(d3, 1.02, WR - A * 0.86, 0.95, WR - A - k - 0.05, 0.72); c.bezierCurveTo(WR - A - k - 0.09, 0.62, WR - A - k - 0.1, 0.5, WR - A - k - 0.1, lo(0.8)); });
+  if (S.blade) { const [y0, y1, h0, h1] = S.blade, a = WF + A + 0.03, b = WR - A - 0.03, up = (x) => mix(y0, y1, (x - a) / (b - a)), pt = []; for (let i = 0; i <= 20; i++) { const x = mix(a, b, i / 20); pt.push([x, up(x)]); } for (let i = 20; i >= 0; i--) { const x = mix(a, b, i / 20); pt.push([x, up(x) - mix(h0, h1, i / 20)]); } poly(g, pt, BLACK); if (S.bladeTrim) line(g, [[a, y0], [b, y1]], 0.011, TRIM); }
   if (S.sillTrim) line(g, [[d1 + 0.05, sill(d1) - 0.06], [WR - A - k - 0.1, sill(0.8) - 0.06]], 0.013, TRIM);
   if (k > 0.03) for (const x of [WF, WR]) line(g, (c) => { c.arc(x, WY, A + k * 0.4, 0, 7); }, 0.008, LIP);
   line(g, (c) => { c.roundRect(S.flap || WR + 0.36, G.crease(1.9) + 0.03, 0.15, 0.12, 0.03); }, 0.006);
-  line(g, [[-2.3, G.crease(-2.1) + 0.02], [WF - A * 0.72, WY + A * 0.72]], 0.006);                 // стык бампера и крыла
-  line(g, [[WR + A * 0.74, WY + A * 0.7], [2.3, G.crease(2.2) - 0.08]], 0.006);
+  line(g, [[-2.3, G.crease(-2.1) + 0.02], [WF - (A + k) * 0.75, WY + (A + k) * 0.75]], 0.006);                 // стык бампера и крыла
+  line(g, [[WR + (A + k) * 0.77, WY + (A + k) * 0.73], [2.3, G.crease(2.2) - 0.08]], 0.006);
 });
 const endMap = (F) => canvasMap(1536, 1280, 0, 1.44, 0.1, 1.3, (g) => {
   for (const p of F.black || []) poly(g, p, BLACK);
@@ -303,7 +240,7 @@ const glassMap = (S, G) => canvasMap(2048, 512, -1.6, 2.4, 0.9, 1.95, (g) => {
 function paint(uni, kind, maps, S) {
   // body — кузов, cabin — крыша и стёкла снаружи, inner — они же изнутри (видно сквозь стекло)
   const m = new THREE.MeshPhysicalMaterial({ transparent: kind !== 'body', alphaToCoverage: kind === 'body', premultipliedAlpha: kind === 'body', color: 0xffffff, roughness: 0.4, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.025, side: kind === 'body' ? THREE.DoubleSide : kind === 'inner' ? THREE.BackSide : THREE.FrontSide });
-  m.customProgramCacheKey = () => 'c3-' + S.id + kind;
+  m.customProgramCacheKey = () => 'c3e-' + S.id + kind;
   const f = (x) => x.toFixed(4), w = `vec2(${f(S.WF)}, ${f(S.WY)})`, w2 = `vec2(${f(S.WR)}, ${f(S.WY)})`, K = S.cab;
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uni, maps);
@@ -313,7 +250,7 @@ function paint(uni, kind, maps, S) {
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', `#include <common>
         varying vec3 vP, vB, vN0;
-        uniform vec3 uPaint, uRoof; uniform float uMatte;
+        uniform vec3 uPaint, uRoof; uniform float uMatte, uMetal;
         uniform sampler2D tA, tF, tR;
         float edge(float d){ return clamp(d / (fwidth(d) + 1e-6) + .5, 0., 1.); }
         float band(float d){ float w = fwidth(d) + 1e-5; return 1. - smoothstep(-w, w, d); }`)
@@ -348,8 +285,8 @@ function paint(uni, kind, maps, S) {
         diffuseColor.rgb = mix(uPaint * (1. + .5 * lip), mix(vec3(.014, .015, .017), vec3(.62, .64, .67), trim), dark);
         diffuseColor.rgb *= 1. - .88 * seam;
         float glossy = ${S.gloss ? '1.' : '0.'} * max(inF, inR) * step(.4, vP.y);
-        float kRough = mix(mix(.36, .62, uMatte), mix(.6, .16, glossy), dark);
-        float kMetal = mix(mix(.42, .12, max(uMatte, smoothstep(.15, .7, uPaint.g))), .85 * trim, dark);
+        float kRough = mix(mix(.3, .62, uMatte), mix(.6, .16, glossy), dark);
+        float kMetal = mix(uMetal, .85 * trim, dark);
         kRough = mix(kRough, .3, trim);
         float kCoat = mix(1. - uMatte, glossy, dark) * (1. - seam);`
       : `
@@ -369,10 +306,10 @@ function paint(uni, kind, maps, S) {
         diffuseColor.rgb *= 1. - .85 * min(rim, 1.) * (1. - glass);
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.004), max(post, min(rim, 1.) * gT));
         diffuseColor.a = 1. - glass * (1. - post) * GLASS_T;
-        float kRough = mix(mix(.36, .62, uMatte), mix(.04, .3, post), glass);
-        float kMetal = mix(mix(.42, .12, max(uMatte, smoothstep(.15, .7, base.g))), 0., glass);
-        float kCoat = mix(1. - uMatte, .55 - .4 * post, glass);
-        INNER`.replace('GLASS_T', kind === 'inner' ? '.6' : '(.5 - .16 * gT)').replace('INNER', kind === 'inner' ? 'diffuseColor.rgb = mix(vec3(.05, .05, .052), vec3(.004), glass); kRough = .9; kMetal = 0.; kCoat = 0.;' : ''))
+        float kRough = mix(mix(.3, .62, uMatte), mix(.04, .3, post), glass);
+        float kMetal = mix(uMetal, 0., glass);
+        float kCoat = mix(1. - uMatte, (.55 - .4 * post) * (1. - .75 * step(vB.x, -.9)), glass);
+        INNER`.replace('GLASS_T', kind === 'inner' ? '.6' : '(' + (S.tint ?? .5).toFixed(3) + ' - .1 * gT)').replace('INNER', kind === 'inner' ? 'diffuseColor.rgb = mix(vec3(.05, .05, .052), vec3(.004), glass); kRough = .9; kMetal = 0.; kCoat = 0.;' : ''))
       // блик на стекле остаётся ярким, хотя само стекло прозрачное
       .replace('#include <opaque_fragment>', (kind === 'cabin' ? 'diffuseColor.a = min(1., diffuseColor.a + (vB.x < -.999 ? .08 : .3) * dot(totalSpecular + clearcoatSpecularDirect + clearcoatSpecularIndirect, vec3(.333)));\n' : '') + '#include <opaque_fragment>')
       // изнанка и днище кузова не блестят
@@ -393,7 +330,7 @@ const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.widt
 function wheelParts(S) {
   const st = S.wheel, RIM = st.rim || 0.268, q = RIM / 0.268;
   const lathe = (pts, n = 72) => { const g = new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), n); g.rotateX(Math.PI / 2); return g; };
-  const tyre = lathe([[RIM + 0.002, -0.12], [RIM + 0.03, -0.13], [0.345, -0.128], [0.366, -0.108], [0.375, -0.07], [0.3765, 0], [0.375, 0.07], [0.366, 0.108], [0.345, 0.128], [RIM + 0.03, 0.13], [RIM + 0.012, 0.122], [RIM + 0.004, 0.11]], 112);
+  const tyre = lathe([[RIM + 0.002, -0.12], [RIM + 0.02, -0.13], [0.35, -0.128], [0.368, -0.108], [0.375, -0.07], [0.3765, 0], [0.375, 0.07], [0.368, 0.108], [0.35, 0.128], [RIM + 0.02, 0.13], [RIM + 0.012, 0.122], [RIM + 0.004, 0.11]], 112);
   const tyreMap = tex(2048, 256, (g, w, h) => {
     const Y = (v) => (1 - v) * h;
     g.fillStyle = '#191a1c'; g.fillRect(0, 0, w, h);
@@ -455,11 +392,17 @@ function endParts(G, F, e, B) {
         const a = new THREE.SphereGeometry(r, 24, 16, 0, 7, 0, 1.25); a.rotateX(Math.PI / 2); a.applyMatrix4(M.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, -r * 0.35))); add('eye', a);
         const c = new THREE.CylinderGeometry(r * 1.32, r * 1.08, r * 1.1, 28, 1, true); c.rotateX(Math.PI / 2); c.applyMatrix4(M); add('chrome', c);
         const c2 = new THREE.TorusGeometry(r * 1.3, r * 0.1, 8, 32); c2.applyMatrix4(M.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, r * 0.52))); add('white', c2);
+        (B.glow ||= []).push([...p.clone().addScaledVector(d, dep + 0.03).toArray(), r * (G.S.armor ? 5 : 10), nn.x, nn.z]);
         const bk = new THREE.CircleGeometry(r * 1.2, 24); bk.applyMatrix4(M.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, -r * 0.3))); add('gloss', bk);
       }
       // ламели, соты или «пиксели» в решётке
       const bars = h.bars || 0; for (let i = 1; i <= bars; i++) add(h.barMat || 'gloss', tube(Array.from({ length: n + 1 }, (_, j) => at(j / n, i / (bars + 1), -dep * 0.35)), h.barR || 0.006, n, false, 6));
       for (let i = 0; i < (h.ribs || 0); i++) { const k = (i + 0.5) / h.ribs; add(h.barMat || 'gloss', tube([0.02, 0.5, 0.98].map((v) => at(k + (h.lean || 0) * (v - 0.5), v, -dep * 0.4)), h.barR || 0.006, 6, false, 6)); }
+      if (h.wings) { const { rows, cols, size, tilt = 0.5, mat = 'fin' } = h.wings; for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+        const st = 1 / cols, k0 = (i + (j % 2 ? 0.5 : 0)) * st + 0.006, k1 = k0 + st * 0.9; if (k1 > 1.02) continue;
+        const v = (j + 0.5) / rows, th = size * (1 - 0.35 * k0), q = (k, d, o) => at(clamp(k, 0, 0.995), clamp(v + tilt * (k - (k0 + k1) / 2) + d, 0.01, 0.99), o);
+        const mid = (p) => 1 - Math.abs(p - 0.35) / (p < 0.35 ? 0.35 : 0.65);
+        add(mat, quadGrid(8, 2, (p, r) => q(mix(k0, k1, p), (r - 0.5) * th * (0.25 + 0.75 * mid(p)), -dep * 0.55 + dep * 0.75 * mid(p) * (1 - Math.abs(r - 0.5) * 1.6)))); } }
       if (h.gems) { const [nx, ny, size] = h.gems; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
         const k = (i + (j % 2 ? 0.75 : 0.25)) / nx, v = (j + 0.5) / ny; const g = new THREE.OctahedronGeometry(size * (1 - 0.45 * k)); g.scale(0.5, 0.62, 1.25); const p = at(k, v, -dep * 0.25); g.translate(p.x, p.y, p.z); add('chrome', g); } }
       // светодиодные сегменты внутри фонаря
@@ -486,7 +429,7 @@ function detail(S, G) {
       }));
     }
     // кромки арок: на внедорожниках — пластик, на легковых — тонкая тень
-    for (const x of [WF, WR]) { const pt = []; for (let i = 0; i <= 26; i++) { const a = mix(-0.12, Math.PI + 0.12, i / 26), px = x + Math.cos(a) * (A + 0.004), py = WY + Math.sin(a) * (A + 0.004); pt.push([px, py, s * (G.sideZ(px, Math.max(py, G.bot(px) + 0.02)) - 0.004)]); } add('black', tube(pt, S.clad > 0.03 ? 0.015 : 0.007, 48, false, 6)); }
+    for (const x of [WF, WR]) { const pt = []; for (let i = 0; i <= 26; i++) { const a = mix(S.armor ? 0.06 : -0.12, Math.PI + (S.armor ? -0.06 : 0.12), i / 26), px = x + Math.cos(a) * (A + 0.004), py = WY + Math.sin(a) * (A + 0.004); pt.push([px, py, s * (G.sideZ(px, Math.max(py, G.bot(px) + 0.02)) - 0.004)]); } add('black', tube(pt, S.clad > 0.03 ? 0.015 : 0.007, 48, false, 6)); }
     // зеркало: корпус, чёрное основание, стекло, повторитель
     const f = (v, p) => Math.sign(v) * Math.pow(Math.abs(v), p), M = S.mirror, mz = M[2];
     const cap = (a, b, c) => { const g = new THREE.SphereGeometry(1, 28, 20), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setXYZ(i, f(p.getX(i), 0.75) * a, f(p.getY(i), 0.7) * b, f(p.getZ(i), 0.7) * c); g.computeVertexNormals(); return g; };
@@ -515,7 +458,25 @@ function detail(S, G) {
     for (const x of [a, b]) add('black', tube([[x, G.roof(x) + 0.12, -z], [x, G.roof(x) + 0.12, z]], 0.012, 6)); for (const s of [-1, 1]) for (let i = 0; i < 5; i++) { const x = mix(a, b, i / 4); add('black', tube([[x, G.roof(x) - 0.03, s * z], [x, G.roof(x) + 0.12, s * z]], 0.01, 4)); }
     for (let i = -2; i <= 2; i++) { add('gloss', put(rbox(0.05, 0.07, 0.16, 0.012), a - 0.02, G.roof(a) + 0.09, i * 0.2)); add('white', put(rbox(0.006, 0.04, 0.13, 0.002), a - 0.047, G.roof(a) + 0.09, i * 0.2)); } }
   if (S.spare) { const [x, y] = S.spare, t = new THREE.CylinderGeometry(0.36, 0.36, 0.2, 48); t.rotateZ(Math.PI / 2); add('black', put(t, x + 0.08, y, 0)); const c = new THREE.CylinderGeometry(0.3, 0.33, 0.03, 48); c.rotateZ(-Math.PI / 2); add('painted', put(c, x + 0.19, y, 0)); add('chrome', put(new THREE.TorusGeometry(0.335, 0.012, 8, 60), x + 0.18, y, 0, 0, Math.PI / 2)); }
-  for (const [y, z] of S.pipes || []) for (const s of [-1, 1]) { const c = new THREE.CylinderGeometry(0.044, 0.044, 0.12, 28, 1, true); c.scale(1, 1, 1.5); c.rotateZ(Math.PI / 2); const x = G.skin(1, z, y).p.x - 0.035; add('chrome', put(c, x, y, s * z)); const k = new THREE.CircleGeometry(0.043, 24); k.scale(1.5, 1, 1); k.rotateY(Math.PI / 2); add('black', put(k, x + 0.02, y, s * z)); }
+  // силовой бампер: толстые накладки поверх кузова — углы, «клыки», губа и защита снизу
+  if (S.armor) {
+    const pad = (k, e, s0, s1, y0, y1, th, pw = 10) => { for (const sd of s0 < 0 ? [1] : [-1, 1]) add(k, quadGrid(26, 14, (a, b) => { const q = (v) => Math.max(0, 1 - Math.abs(2 * v - 1) ** pw) ** 0.5; const f = q(a) * q(b), z = (v) => v < 0.04 ? 0 : v > 0.96 ? 1 : (v - 0.04) / 0.92; return G.skin(e, sd * mix(s0, s1, a), mix(y0, y1, b), -0.012 + th * f).p; })); };
+    pad('armor', -1, 0.6, 1.34, 0.535, 0.76, 0.085); pad('armor', -1, 0.53, 0.67, 0.48, 0.835, 0.135, 6); pad('armor', -1, -0.6, 0.6, 0.715, 0.77, 0.08, 8); pad('armor', -1, -0.6, 0.6, 0.465, 0.535, 0.08, 8);
+    pad('gloss', -1, 0.575, 0.625, 0.58, 0.72, 0.145, 6); pad('black', -1, 0.76, 1.06, 0.58, 0.715, 0.094, 14); pad('chrome', -1, -0.46, 0.46, 0.455, 0.49, 0.092, 8);
+    add('white', tube(spline([[0.79, 0.605], [1.02, 0.61]], 10).map(([s, y]) => G.skin(-1, s, y, 0.084).p), 0.004, 10, false, 5)); add('white', tube(spline([[0.79, 0.605], [1.02, 0.61]], 10).map(([s, y]) => G.skin(-1, -s, y, 0.084).p), 0.004, 10, false, 5));
+    pad('armor', 1, 0.4, 1.3, 0.55, 0.725, 0.07); pad('armor', 1, -0.42, 0.42, 0.5, 0.59, 0.06, 8);
+    // буксирные петли
+    for (const s of [-1, 1]) { const p = G.skin(-1, s * 0.6, 0.51, 0.13).p; add('hook', put(new THREE.TorusGeometry(0.03, 0.0095, 10, 24), p.x, p.y - 0.005, p.z, 0, 0, 0)); }
+  }
+  // платформа на крыше: плита на стойках, бортики и четыре прожектора
+  if (S.deckRack && !S.bow) {
+    const [a, b, z] = S.deckRack, h = 0.062, top = (x) => G.roof(x) + h;
+    for (const s of [-1, 1]) { const rail = []; for (let i = 0; i <= 18; i++) { const k = i / 18, x = mix(a, b + 0.16, k); rail.push([x, k > 0.93 ? G.roof(x) - 0.02 : top(x) + 0.012 - 0.03 * smooth(0.8, 0.95, k), s * z]); } add('armor', tube(rail, 0.026, 40, false, 10)); for (const k of [0.06, 0.36, 0.66]) add('black', put(rbox(0.09, 0.07, 0.035, 0.012), mix(a, b, k), G.roof(mix(a, b, k)) + 0.012, s * (z - 0.01))); }
+    for (let i = 0; i < 9; i++) { const x = mix(a + 0.12, b - 0.02, i / 8); add('armor', put(rbox(0.1, 0.018, 2 * z, 0.007), x, top(x), 0)); }
+    add('armor', put(rbox(0.17, 0.05, 2 * z + 0.05, 0.02, (u, t, r) => [u * 0.085 + 0.045 * r * r + 0.03 * t, (t - 0.5) * 0.05, r * (z + 0.025)]), a - 0.01, top(a) + 0.004, 0));
+    for (const k of [-1.5, -0.5, 0.5, 1.5]) { const q = k * 0.31, x = a - 0.0 + 0.045 * (q / z) ** 2, y = top(a) + 0.074; add('gloss', put(rbox(0.085, 0.082, 0.18, 0.02), x, y, q)); add('black', put(rbox(0.05, 0.03, 0.06, 0.006), x + 0.01, y - 0.048, q)); for (const j of [-0.038, 0.038]) { add('white', put(rbox(0.008, 0.042, 0.06, 0.004), x - 0.043, y, q + j)); } (B.glow ||= []).push([x - 0.12, y, q, 0.24, -1, 0]); }
+  }
+  for (const [y, z] of S.pipes || []) for (const s of [-1, 1]) { const c = new THREE.CylinderGeometry(0.044, 0.044, 0.16, 28, 1, true); c.scale(1, 1, 1.5); c.rotateZ(Math.PI / 2); const x = G.skin(1, z, y).p.x - 0.09; add('chrome', put(c, x, y, s * z)); const k = new THREE.CircleGeometry(0.043, 24); k.scale(1.5, 1, 1); k.rotateY(Math.PI / 2); add('black', put(k, x + 0.045, y, s * z)); }
   for (const z of S.fins || []) for (const s of [-1, 1]) add('black', put(rbox(0.2, 0.12, 0.012, 0.004), G.skin(1, z, G.bot(2.2) + 0.06).p.x - 0.09, G.bot(2.2) + 0.03, s * z, 0, 0, 0.25));
   // номера с названием салона
   const plate = []; for (const e of [-1, 1]) { const y = e < 0 ? S.F.plate : S.B.plate, k = G.skin(e, 0.001, y), x = k.p.x + e * 0.016, a = Math.atan2(k.n.y, Math.abs(k.n.x)) * 0.6; add('black', put(rbox(0.014, 0.128, 0.545, 0.006), x, y, 0, 0, 0, e * a)); const pg = new THREE.PlaneGeometry(0.52, 0.108); pg.rotateY(e * Math.PI / 2); plate.push(put(pg, x + e * 0.0085, y, 0, 0, 0, e * a)); }
@@ -534,8 +495,8 @@ function detail(S, G) {
   add('black', put(new THREE.TorusGeometry(0.165, 0.015, 10, 40), dx + 0.27, Y(1.17), 0.35, 0, Math.PI / 2, 0)); for (const a of [0, 2.1, 4.2]) add('black', put(rbox(0.02, 0.15, 0.03, 0.008), dx + 0.27, Y(1.17) + Math.cos(a) * 0.08, 0.35 + Math.sin(a) * 0.08, a)); add('chrome', put(new THREE.TorusGeometry(0.035, 0.006, 6, 20), dx + 0.282, Y(1.17), 0.35, 0, Math.PI / 2, 0));
   add('screen', put(rbox(0.014, 0.17, 0.5, 0.006), dx + 0.14, Y(1.2), -0.02, 0, 0, -0.12)); add('screen', put(rbox(0.014, 0.09, 0.28, 0.006), dx + 0.12, Y(1.17), 0.36, 0, 0, -0.12));
   add('black', put(rbox(0.03, 0.06, 0.22, 0.012), G.x0(0.86) + 0.12, mix(G.base(-0.4), G.roof(-0.4), 0.82), 0));     // салонное зеркало
-  if (S.bow) bow(add, G, S.bow);
-  const out = { plates: mergeGeometries(plate) }; for (const k in B) out[k] = merge(B[k]); return out;
+  let knot = null; if (S.bow) { const K = {}; bow((k, g) => { (K[k] ||= []).push(g); }, G, S.bow); knot = K; }
+  const out = { plates: mergeGeometries(plate), glow: B.glow }; delete B.glow; for (const k in B) out[k] = merge(B[k]); if (knot) { out.bow = merge(knot.bow); out.sash = merge(knot.sash); } return out;
 }
 // бант на крыше: четыре петли, узел и ленты
 function bow(add, G, [x, k]) {
@@ -547,7 +508,7 @@ function bow(add, G, [x, k]) {
     const pt = []; for (let i = 0; i <= 20; i++) { const yy = mix(G.roof(x) - 0.1, G.bot(x) + 0.12, i / 20); pt.push([yy, yy > G.top(x) + 0.0 ? G.cabinZ(x, yy) : G.sideZ(x, yy)]); }
     const path = [[G.roof(x) + 0.004, 0], [G.roof(x) + 0.002, 0.3], [G.roof(x) - 0.03, 0.56], ...pt];
     const c = new THREE.CatmullRomCurve3(path.map(([a, z]) => new THREE.Vector3(0, a, s * z)), false, 'centripetal');
-    add('bow', quadGrid(60, 2, (p, q) => { const o = c.getPoint(p); return new THREE.Vector3(x + (q - 0.5) * 0.16 * k, o.y + (p < 0.3 ? 0.008 : 0), o.z + s * 0.012); }));
+    add('sash', quadGrid(60, 2, (p, q) => { const o = c.getPoint(p); return new THREE.Vector3(x + (q - 0.5) * 0.16 * k, o.y + (p < 0.3 ? 0.008 : 0), o.z + s * 0.012); }));
   }
 }
 const plateMap = (text) => tex(1024, 212, (g, w, h) => {
@@ -566,16 +527,16 @@ function studio(renderer) {
     side: THREE.BackSide,
     vertexShader: 'varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
     fragmentShader: `varying vec3 p; void main(){ float y = normalize(p).y;
-      vec3 c = mix(vec3(.16,.165,.175), vec3(.055,.06,.07), smoothstep(-.6, -.02, y));
-      c = mix(c, vec3(.40,.42,.45), smoothstep(-.01, .08, y));
-      c = mix(c, vec3(.56,.58,.61), smoothstep(.2, 1., y));
+      vec3 c = mix(vec3(.2,.19,.18), vec3(.035,.036,.04), smoothstep(-.7, -.02, y));
+      c = mix(c, vec3(.42,.435,.46), smoothstep(-.02, .1, y));
+      c = mix(c, vec3(.30,.315,.34), smoothstep(.12, 1., y));
       gl_FragColor = vec4(c, 1.); }`,
   }));
   s.add(dome);
   add(9, 1.1, '#ffffff', 6, [0, 9, 2.2]); add(9, 1.1, '#ffffff', 6, [0, 9, -2.2]);
-  add(13, 1.3, '#ffffff', 4, [0, 4.6, 9]);
+  add(9, 1.3, '#ffffff', 4, [0, 4.6, 9]);
   add(12, 1.5, '#ffffff', 2.4, [0, 4.6, -9]);
-  add(1.0, 5, '#f7faff', 1.2, [-10, 4, 6]); add(1.0, 5, '#f7faff', 1.8, [-10, 4, -3]);
+  add(1.0, 5, '#f7faff', 0.2, [-10, 4, 6]); add(1.0, 5, '#f7faff', 0.7, [-10, 4, -3]);
   add(1.1, 5, '#ffffff', 1.4, [10, 4, 6]);
   const pm = new THREE.PMREMGenerator(renderer), t = pm.fromScene(s, 0.01).texture;
   pm.dispose();
@@ -603,7 +564,7 @@ async function parts(id) {
 }
 
 /* Создать машину в элементе host. Возвращает (Promise) управление или ошибку (тогда остаётся SVG). */
-export async function createCar(host, { body = 'suv', color = '#4a4f55', roof = null, film = 'gloss', yaw = 0.6, accent = '#0f8f86', bowColor = '#c4121f', seats = '#a08d78', plate = '', rimColor = '#c3c8ce', bow: withBow = false, view = 6.2, exposure = 1.12, shadow = 1, drag: canDrag = true, onLost } = {}) {
+export async function createCar(host, { body = 'suv', color = '#4a4f55', roof = null, film = 'gloss', yaw = 0.6, accent = '#0f8f86', bowColor = '#c4121f', finColor = '#a9aeb4', seats = '#a08d78', plate = '', rimColor = '#c3c8ce', bow: withBow = false, view = 6.2, exposure = 1.12, metal = 0.62, mirror = 0.3, shadow = 1, drag: canDrag = true, onLost } = {}) {
   if (withBow) SPECS[body + '+'] = { ...SPECS[body], bow: SPECS[body].bowAt, rack: 0, rails: 0 };
   const P = await parts(body + (withBow ? '+' : '')), S = P.S, { WF, WR, WY } = S, ARCH = S.ARCH;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
@@ -616,7 +577,7 @@ export async function createCar(host, { body = 'suv', color = '#4a4f55', roof = 
   scene.environment = studio(renderer); await breath();
   const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(-4, 7, 6); scene.add(key);
 
-  const uni = { uPaint: { value: new THREE.Color(color) }, uRoof: { value: roof ? new THREE.Color(roof) : new THREE.Color().setRGB(-1, 0, 0, THREE.LinearSRGBColorSpace) }, uMatte: { value: film === 'matte' ? 1 : 0 } };
+  const uni = { uPaint: { value: new THREE.Color(color) }, uRoof: { value: roof ? new THREE.Color(roof) : new THREE.Color().setRGB(-1, 0, 0, THREE.LinearSRGBColorSpace) }, uMatte: { value: film === 'matte' ? 1 : 0 }, uMetal: { value: metal } };
   const std = (o) => new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, ...o }), T = P.t;
   const dark = std({ color: 0x0c0d0f, roughness: 0.85 });
   const rubber = std({ color: 0xffffff, map: P.w.tyreMap, roughness: 0.78 });
@@ -638,7 +599,7 @@ export async function createCar(host, { body = 'suv', color = '#4a4f55', roof = 
   const floor = new THREE.Mesh(new THREE.BoxGeometry(WR - WF + 0.7, 0.44, 1.06), dark); floor.position.set(0, P.G.bot(0) + 0.3, 0); tilt.add(floor);
   const niche = new THREE.MeshBasicMaterial({ color: 0x060708, side: THREE.DoubleSide });
   for (const x of [WF, WR]) {
-    const lowA = Math.asin(clamp((WY - P.G.bot(x < 0 ? x + ARCH : x - ARCH) + 0.02) / ARCH, 0.1, 0.95)) + 0.22;
+    const lowA = Math.asin(clamp((WY - P.G.bot(x < 0 ? x + ARCH : x - ARCH) + 0.02) / ARCH, 0.1, 0.95)) + (S.armor ? 0 : 0.22);
     const g = new THREE.CylinderGeometry(ARCH + 0.004, ARCH + 0.004, 2 * (P.G.half(x) - (x < 0 ? 0.075 : 0.05)), 48, 1, true, Math.PI / 2 - lowA, Math.PI + 2 * lowA);
     g.rotateX(Math.PI / 2);
     const c = new THREE.Mesh(g, niche); c.position.set(x, WY, 0); tilt.add(c);
@@ -651,7 +612,21 @@ export async function createCar(host, { body = 'suv', color = '#4a4f55', roof = 
     seats: std({ color: seats, roughness: 0.75 }), stitch: std({ color: accent, roughness: 0.7 }), mirror: std({ color: 0xdfe5ea, roughness: 0.05, metalness: 1 }), amber: std({ color: 0xff9a2e, roughness: 0.3, emissive: 0x7a3a00 }),
     white, red, eye, screen: std({ color: 0x0a1620, roughness: 0.2, emissive: 0x3a7f92, emissiveIntensity: 0.1 }), plates: std({ map: plateMap(plate), roughness: 0.5 }), lens: glassy(0xe8f0f8, 0.13), redLens: glassy(0xb00812, 0.34),
     copper: std({ color: accent, roughness: 0.25, metalness: 0.9 }), bow: new THREE.MeshPhysicalMaterial({ color: bowColor, roughness: 0.42, sheen: 1, sheenColor: new THREE.Color(bowColor).lerp(new THREE.Color(0xffffff), 0.35), sheenRoughness: 0.35, side: THREE.DoubleSide }) };
-  for (const k in T) if (T[k]) { const m = new THREE.Mesh(T[k], mats[k]); if (k === 'lens' || k === 'redLens') m.renderOrder = 3; tilt.add(m); }
+  mats.armor = std({ color: 0x33373c, roughness: 0.5, metalness: 0.25 }); mats.hook = std({ color: 0xd8452a, roughness: 0.4 });
+  mats.sash = mats.bow; mats.fin = std({ color: finColor, roughness: 0.24, metalness: 1 });
+  // бант — отдельной деталью: «завязывается», когда машина остановилась
+  const bowG = new THREE.Group(); let sashM = null; const uSash = { value: withBow ? 0 : 1 };
+  if (withBow) { const [bx] = S.bow, by = P.G.roof(bx); bowG.position.set(bx, by, 0); const m = new THREE.Mesh(T.bow, mats.bow); m.position.set(-bx, -by, 0); bowG.add(m); tilt.add(bowG);
+    const sm = mats.bow.clone(); sm.customProgramCacheKey = () => 'sash'; sm.onBeforeCompile = (q) => { q.uniforms.uS = uSash; q.vertexShader = q.vertexShader.replace('#include <common>', '#include <common>\nvarying float vH;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvH = position.y;'); q.fragmentShader = q.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vH; uniform float uS;').replace('#include <clipping_planes_fragment>', `if (vH < mix(${(by + 0.05).toFixed(3)}, .2, uS)) discard;`); };
+    sashM = new THREE.Mesh(T.sash, sm); tilt.add(sashM); }
+  const tie = (k) => { if (!withBow) return; uSash.value = inOut(clamp(k / 0.55)); const q = clamp((k - 0.4) / 0.6), e = q ? 1 + 2.0 * Math.pow(q - 1, 3) + 1.0 * Math.pow(q - 1, 2) : 0; bowG.visible = q > 0.001; bowG.scale.set(Math.max(e, 0.001), Math.max(e * (0.6 + 0.4 * q), 0.001), Math.max(e, 0.001)); bowG.rotation.y = (1 - q) * -0.9; };
+  tie(withBow ? 1 : 0);
+  // фары: свет разбегается от середины к краям, вокруг линз — мягкое свечение
+  const uRun = { value: 2 };
+  for (const m of [white, red]) { m.customProgramCacheKey = () => 'run'; m.onBeforeCompile = (q) => { q.uniforms.uRun = uRun; q.vertexShader = q.vertexShader.replace('#include <common>', '#include <common>\nvarying float vZ;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvZ = abs(position.z);'); q.fragmentShader = q.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vZ; uniform float uRun;').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance *= .06 + .94 * smoothstep(uRun, uRun - .16, vZ);'); }; }
+  const halo = new THREE.SpriteMaterial({ map: tex(128, 128, (g) => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,.95)'); r.addColorStop(0.12, 'rgba(226,238,255,.5)'); r.addColorStop(0.4, 'rgba(190,215,255,.12)'); r.addColorStop(1, 'rgba(180,210,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); }), transparent: true, depthWrite: false, toneMapped: false, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor });
+  const halos = (T.glow || []).map(([x, y, z, r, nx, nz]) => { const h = new THREE.Sprite(halo); h.position.set(x, y, z); h.scale.setScalar(r); h.renderOrder = 5; h.userData = { n: Math.atan2(nx, nz), r }; tilt.add(h); return h; });
+  for (const k in T) if (T[k] && k !== 'glow' && k !== 'bow' && k !== 'sash') { const m = new THREE.Mesh(T[k], mats[k]); if (k === 'lens' || k === 'redLens') m.renderOrder = 3; tilt.add(m); }
   // колёса
   const spins = [], steers = [], dish = std({ color: 0x0b0c0e, roughness: 0.9 });
   for (const x of [WF, WR]) for (const s of [-1, 1]) {
@@ -664,17 +639,33 @@ export async function createCar(host, { body = 'suv', color = '#4a4f55', roof = 
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(6.3, 3.15), new THREE.MeshBasicMaterial({ map: P.shadow, transparent: true, opacity: shadow, depthWrite: false, toneMapped: false }));
   sh.rotation.x = -Math.PI / 2; sh.position.y = 0.002; car.add(sh);
 
+  // глянцевый пол: машина рисуется вверх ногами в отдельную картинку, пол её показывает и гасит с расстоянием (на телефоне не нужно)
+  const pool = mirror && !SMALL ? new THREE.WebGLRenderTarget(4, 4, { samples: 4, type: THREE.HalfFloatType }) : null; let floorM = null;
+  if (pool) {
+    floorM = new THREE.Mesh(new THREE.PlaneGeometry(9, 6), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: { value: pool.texture }, px: { value: new THREE.Vector2() }, a: { value: mirror } },
+      vertexShader: 'varying vec2 p; void main(){ p = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+      fragmentShader: `varying vec2 p; uniform sampler2D t; uniform vec2 px; uniform float a;
+        void main(){ vec2 u = gl_FragCoord.xy / px; float d = length(max(abs(p) - vec2(${(S.HL - 0.15).toFixed(2)}, ${(S.HW - 0.12).toFixed(2)}), 0.));
+          vec4 c = vec4(0.); float b = .0012 + .006 * d; for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) c += texture2D(t, u + vec2(float(i), float(j)) * b * .5); c /= 25.;
+          gl_FragColor = vec4(c.a > .001 ? c.rgb / c.a : vec3(0.), c.a * a * exp(-1.7 * d) * smoothstep(0., .1, u.y)); #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }`.replace('; #include', ';\n#include') }));
+    floorM.rotation.x = -Math.PI / 2; floorM.position.y = 0.003; floorM.renderOrder = -1; car.add(floorM);
+  }
   await breath();
   /* состояние и кадры: рисуем только когда что-то меняется */
   let cur = 0, aim = yaw, spin = 0, anim = null, raf = 0, last = 0, dead = false, drag = null, vel = 0;
   const from = new THREE.Color(), to = new THREE.Color(color); let mTo = uni.uMatte.value, mFrom = mTo, cT = 1, cT0 = 0;
-  const syncMirror = () => { mPaint.color.copy(uni.uPaint.value); const m = uni.uMatte.value; mPaint.roughness = mix(0.38, 0.62, m); mPaint.metalness = mix(0.4, 0.12, Math.max(m, smooth(0.15, 0.7, uni.uPaint.value.g))); mPaint.clearcoat = 1 - m; };
+  const syncMirror = () => { mPaint.color.copy(uni.uPaint.value); const m = uni.uMatte.value; mPaint.roughness = mix(0.3, 0.62, m); mPaint.metalness = metal; mPaint.clearcoat = 1 - m; };
   let leanK = 0, leanS = 0, leanTo = 0, dive = 0;         // движение вслед за прокруткой: добавляется поверх остальных
-  const lights = (k) => { white.emissiveIntensity = 0.12 + 1.6 * k; eye.emissiveIntensity = 0.08 + 0.75 * k; red.emissiveIntensity = 0.35 + 1.1 * k; };
+  const lights = (k) => { white.emissiveIntensity = 0.12 + 1.6 * k; eye.emissiveIntensity = 0.08 + 0.75 * k; red.emissiveIntensity = 0.35 + 1.1 * k; halo.opacity = 0.9 * k; };
+  const sweep = (k) => { scene.environmentRotation.y = k * 1.5; };   // блик ламп проезжает по кузову
   const draw = () => {
     car.rotation.y = mix(cur, leanTo, leanK);
     tilt.rotation.z = dive; tilt.position.y = 0;
     for (const s of spins) s.rotation.z = spin + leanS;
+    for (const h of halos) h.scale.setScalar(h.userData.r * smooth(0.12, 0.6, Math.cos(h.userData.n + car.rotation.y)) + 1e-4);   // свечение видно, только когда фара смотрит на зрителя
+    if (pool) { sh.visible = floorM.visible = false; for (const h of halos) h.visible = false; car.scale.y = -1; renderer.setRenderTarget(pool); renderer.clear(); renderer.render(scene, cam); renderer.setRenderTarget(null); car.scale.y = 1; sh.visible = floorM.visible = true; for (const h of halos) h.visible = true; }
     renderer.render(scene, cam);
   };
   const size = () => {
@@ -682,6 +673,7 @@ export async function createCar(host, { body = 'suv', color = '#4a4f55', roof = 
     if (!w || !h) return;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(w, h, false);
+    if (pool) { const k = renderer.getPixelRatio(); pool.setSize(Math.ceil(w * k / 2), Math.ceil(h * k / 2)); floorM.material.uniforms.px.value.set(Math.floor(w * k), Math.floor(h * k)); }
     cam.aspect = w / h;
     // по ширине в кадр всегда помещается view метров
     const D = 17; cam.fov = 2 * Math.atan(view / 2 / D / cam.aspect) * 180 / Math.PI;
@@ -713,7 +705,7 @@ export async function createCar(host, { body = 'suv', color = '#4a4f55', roof = 
     host.addEventListener('pointerup', up); host.addEventListener('pointercancel', up);
   }
 
-  const stop = () => { if (dead) return; dead = true; ro.disconnect(); host.classList.remove('is-3d'); el.remove(); renderer.dispose(); if (onLost) onLost(); };
+  const stop = () => { if (dead) return; dead = true; ro.disconnect(); host.classList.remove('is-3d'); el.remove(); if (pool) pool.dispose(); renderer.dispose(); if (onLost) onLost(); };
   el.addEventListener('webglcontextlost', (e) => { e.preventDefault(); stop(); });
   host.appendChild(el);
   const ro = new ResizeObserver(size);
@@ -725,19 +717,31 @@ export async function createCar(host, { body = 'suv', color = '#4a4f55', roof = 
 
   return {
     el,
-    face(a = aim) { cur = a; anim = null; lights(1); draw(); },
+    face(a = aim) { cur = a; anim = null; lights(1); uRun.value = 2; sweep(0); tie(1); draw(); },
     // приезжает боком, у остановки клюёт носом, поворачивается к зрителю и зажигает фары
     driveIn(ms = 1900, metres = 13, a0 = 0) {
-      cur = a0; lights(0);
-      run(ms + 900, (t) => {
-        const s = t * (ms + 900), d = outCubic(clamp(s / ms));
+      cur = a0; lights(0); uRun.value = 0; sweep(1);
+      const tail = 1900;
+      run(ms + tail, (t) => {
+        const s = t * (ms + tail), d = outCubic(clamp(s / ms));
         spin = -(1 - d) * metres / WY;
         const k = inOut(clamp((s - ms * 0.3) / (ms * 0.7 + 500)));
         cur = mix(a0, aim, k);
         const w = Math.sin(Math.PI * k) * 0.3; steers.forEach((g) => { g.rotation.y = w; });
-        const q = (s - ms * 0.55) / 1000; dive = q > 0 ? 0.014 * Math.sin(q * 5.2) * Math.exp(-q * 2.6) : 0;
-        const l = (s - ms * 0.8) / 600; lights(l < 0 ? 0 : l < 0.25 ? l * 4 : l < 0.45 ? 0.35 : clamp(0.35 + (l - 0.45) * 1.4));   // фары моргают и загораются
-        if (t === 1) dive = 0;
+        const q = (s - ms * 0.55) / 1000; dive = q > 0 ? 0.012 * Math.sin(q * 4.6) * Math.exp(-q * 2.4) : 0;
+        const l = clamp((s - ms * 0.72) / 1100); uRun.value = inOut(l) * 1.3; lights(inOut(clamp((s - ms * 0.72) / 1500)));   // световая линия разбегается к краям, следом загораются фары
+        sweep(1 - inOut(clamp((s - ms * 0.35) / (ms * 0.65 + tail))));
+        if (t === 1) { dive = 0; uRun.value = 2; }
+      });
+    },
+    // ждёт за краем: фары погашены, банта нет
+    hide() { anim = null; lights(0.25); uRun.value = 2; tie(0); sweep(0.8); draw(); },
+    // остановилась: моргнула фарами, блик по кузову, завязался бант
+    present(ms = 2600) {
+      run(ms, (t) => {
+        const s = t * ms; sweep(0.8 * (1 - inOut(clamp(s / 2400)))); tie(clamp((s - 350) / 1700));
+        const b = (a) => Math.exp(-(((s - a) / 110) ** 2)); lights(clamp(0.25 + b(180) + b(560) + 0.75 * inOut(clamp((s - 700) / 700))));
+        dive = 0.007 * Math.sin(s / 1000 * 6.5) * Math.exp(-s / 1000 * 3);
       });
     },
     // k — насколько машина повернулась (0…1) к углу a, metres — сколько проехала; без своей анимации, кадр в кадр с прокруткой
