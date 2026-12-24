@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -168,25 +168,6 @@
       <div class="c3" data-move="climb" data-car='{"body": "trek", "color": "#c4622d", "accent": "#1f86c9", "plate": "EVEREST AUTO", "seats": "#3a3d42", "yaw": 0.55, "mirror": 0}' data-slope="7" aria-hidden="true"><img src="img/car.webp?v=3" width="1400" height="700" alt="" fetchpriority="high"></div>
     </section>
 
-    <!-- ========== Цифры салона (Instagram и 2ГИС) ========== -->
-    <section class="facts" aria-label="Everest Auto в цифрах" data-i18n-aria="factsAria">
-      <div class="wrap">
-        <ul class="facts__list" id="facts">
-          <li class="fact"><b class="fact__num">0&nbsp;₸</b><span data-i18n="fact1">первоначальный взнос по кредиту</span></li>
-          <li class="fact"><b class="fact__num" data-count="1">1</b><span data-i18n="fact2">день — от заявки до ключей</span></li>
-          <li class="fact"><b class="fact__num" data-count="37" data-plus>37+</b><span data-i18n="fact4">тыс. подписчиков в Instagram</span></li>
-        </ul>
-        <div class="facts__foot">
-          <a class="owner" href="https://www.instagram.com/everest_auto_01/" target="_blank" rel="noopener">
-            <span class="owner__ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></span>
-            <span class="owner__text"><b data-i18n="ownerT">@everest_auto_01 — машины в наличии</b><span data-i18n="ownerS">Новые поступления, вручения и розыгрыши — каждый день в Instagram</span></span>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </a>
-          <p class="facts__src" data-i18n="factsSrc">Условия кредита — со слов салона в Instagram.</p>
-        </div>
-      </div>
-    </section>
-
     <!-- ========== Каталог ========== -->
     <section class="section catalog" id="catalog" aria-labelledby="catTitle">
       <div class="wrap">
@@ -254,43 +235,103 @@
         <div class="cars__more">
           <button type="button" class="btn btn--ghost" id="more" data-i18n="more" hidden>Показать ещё</button>
         </div>
-        <div class="pickreq reveal" id="pickReq">
-          <div class="pickreq__text">
-            <h3 class="pickreq__title" data-i18n="pickT">Не нашли нужную машину?</h3>
-            <p class="pickreq__lead" data-i18n="pickLead">Напишите, что ищете и на какой бюджет, — подберём из машин на площадке и напишем, когда появится подходящая.</p>
-          </div>
-          <form class="pickreq__form" id="pickForm" novalidate>
-            <label class="field field--wide">
-              <span data-i18n="pWish">Какую машину ищете</span>
-              <input name="wish" autocomplete="off" required maxlength="80" placeholder="Например, Toyota Camry не старше 2019" data-i18n-ph="pWishPh">
-              <em class="field__err" data-i18n="errWish">Напишите хотя бы марку или тип машины</em>
-            </label>
-            <label class="field">
-              <span data-i18n="pBudget">Бюджет до, ₸</span>
-              <input name="budget" inputmode="numeric" maxlength="14" placeholder="12 000 000">
-            </label>
-            <label class="field">
-              <span data-i18n="pBody">Кузов</span>
-              <select name="body">
-                <option value="" data-i18n="pBodyAny">Любой</option>
-                <option value="sedan">Седан</option>
-                <option value="suv">Кроссовер</option>
-                <option value="hatch">Хэтчбек</option>
-                <option value="van">Минивэн</option>
-              </select>
-            </label>
-            <button class="btn btn--accent btn--wide" type="submit" data-i18n="pickSend">Подобрать в WhatsApp</button>
-            <p class="form__ok" role="status" data-i18n="formOk" hidden>Готово! Открыли WhatsApp с вашей заявкой — осталось нажать «Отправить».</p>
-          </form>
-        </div>
         <p class="demo-note" data-i18n="demoCars">Демо: машины, цены и фото условные. В настоящем сайте каталог ведут менеджеры в Google Таблице. Фото взяты для примера из Wikimedia Commons, авторы указаны в окне машины.</p>
       </div>
     </section>
 
-    <!-- ========== Кредит ========== -->
-    <section class="section credit" id="credit" aria-labelledby="credTitle">
-      <div class="wrap credit__grid">
-        <div class="credit__text reveal">
+    <!-- ========== Три карточки: открывают окна #credit, #sell, #pick (разметка окон — после подвала) ========== -->
+    <section class="section tools" id="tools" aria-label="Расчёт и заявки" data-i18n-aria="toolsAria">
+      <div class="wrap doors">
+        <a class="door reveal" href="#credit">
+          <span class="door__pic" aria-hidden="true"><svg class="door__land" viewBox="0 0 400 160" preserveAspectRatio="xMidYMax slice"><path fill="#a9c9e0" d="M0 118 70 90 120 106 212 58 262 88 306 72 400 98V160H0Z"/><path fill="#c6dcec" d="M0 132 90 104 160 122 250 84 330 116 400 104V160H0Z"/><path fill="#fff" d="M0 146C110 132 170 142 250 128S360 134 400 128V160H0Z"/><path fill="#fff" d="m212 58-23 12 10 1 7 8 9-6 10 5 6-8Z"/><g transform="translate(0 23)"><g class="door__flag"><path stroke="#0a2438" stroke-width="3" stroke-linecap="round" d="M212 36V4"/><rect x="213" y="3" width="36" height="22" rx="4" fill="#0f67aa"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" d="M225 9h12M225 13.500h12M231 13.500V20"/></g></g></svg></span>
+          <span class="door__txt"><b class="door__t" data-i18n="doorCalc">Рассчитать кредит</b><span class="door__p" data-i18n="doorCalcP">Цена, взнос и срок: платёж видно сразу</span></span>
+          <span class="door__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+        </a>
+        <a class="door reveal" href="#sell">
+          <span class="door__pic" aria-hidden="true"><svg class="door__land" viewBox="0 0 400 160" preserveAspectRatio="xMidYMax slice"><path fill="#a9c9e0" d="M0 92 60 62 130 96 200 58 270 90 340 50 400 76V160H0Z"/><path fill="#c6dcec" d="M0 104 80 88 170 112 260 82 400 108V160H0Z"/><path fill="#fff" d="M0 128C120 138 260 116 400 124V160H0Z"/></svg><img class="door__a" src="img/mini-sedan.webp?v=2" width="324" height="135" alt="" loading="lazy"><svg class="door__swap" viewBox="0 0 24 24"><path d="M4 8h13m0 0-3.500-3.500M17 8l-3.500 3.500M20 16H7m0 0 3.500-3.500M7 16l3.500 3.500"/></svg><img class="door__b" src="img/mini-suv.webp?v=2" width="324" height="135" alt="" loading="lazy"></span>
+          <span class="door__txt"><b class="door__t" data-i18n="doorSell">Продать своё авто</b><span class="door__p" data-i18n="doorSellP">Trade-in, комиссия или выкуп</span></span>
+          <span class="door__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+        </a>
+        <a class="door reveal" href="#pick">
+          <span class="door__pic" aria-hidden="true"><svg class="door__land" viewBox="0 0 400 160" preserveAspectRatio="xMidYMax slice"><path fill="#a9c9e0" d="M0 76 54 96 124 48 190 88 260 40 330 84 400 60V160H0Z"/><path fill="#c6dcec" d="M0 108 100 82 190 110 300 80 400 104V160H0Z"/><path fill="#fff" d="M0 124C120 116 250 138 400 120V160H0Z"/></svg><svg class="door__lens" viewBox="0 0 100 100"><circle cx="44" cy="44" r="37"/><path d="m71 71 21 21"/></svg><img class="door__c" src="img/mini-suv.webp?v=2" width="324" height="135" alt="" loading="lazy"></span>
+          <span class="door__txt"><b class="door__t" data-i18n="doorPick">Подобрать машину</b><span class="door__p" data-i18n="doorPickP">Не нашли нужную? Напишите, что ищете</span></span>
+          <span class="door__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ========== «Восхождение к ключам» и вручение с бантом ========== -->
+    <section class="section why" id="way" aria-labelledby="whyTitle">
+      <div class="wrap">
+        <div class="peak" id="peak">
+          <div class="peak__head reveal">
+            <h2 class="sec-title" id="whyTitle" data-i18n-html="whyTitle">Восхождение <em>к&nbsp;ключам</em></h2>
+            <p class="sec-lead" data-i18n="whyLead">Пять шагов: от первого сообщения до вершины.</p>
+          </div>
+          <div class="peak__scene" id="peakScene" aria-hidden="true">
+            <svg class="peak__land"><defs><linearGradient id="pkG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient></defs><path class="peak__far"/><path class="peak__near"/><path class="peak__hill" fill="url(#pkG)"/><path class="peak__line"/></svg>
+            <div class="peak__trail"><svg><path/></svg></div>
+            <span class="peak__flag"><i><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3.5"/></svg></i></span>
+            <svg class="peak__car" viewBox="0 0 64 34"><path d="M4 22V14c0-1 .6-2 2-2.300l5-.7 5-7.500C17 2.300 18 2 19.500 2H50c2 0 3 .7 3.600 2.200L56 11l3.500 1c1 .4 1.500 1 1.500 2v8Z" fill="#c4622d"/><path d="M15.500 11 19.500 5H30v6ZM33 5h14.500l3 6H33Z" fill="#12283a"/><path d="M4 19h57v4H4Z" fill="#1b2b38"/><circle cx="17" cy="25" r="7" fill="#12202c"/><circle cx="17" cy="25" r="3.200" fill="#cfdbe4"/><circle cx="48" cy="25" r="7" fill="#12202c"/><circle cx="48" cy="25" r="3.200" fill="#cfdbe4"/><path d="M57.500 13.500h3.500v3h-3.500Z" fill="#dff3ff"/></svg>
+          </div>
+          <ol class="peak__steps">
+            <li class="peak__step"><span class="peak__dot" aria-hidden="true">1</span><div><h3 data-i18n="pk1">Заявка</h3><p data-i18n-html="pk1t">Напишите в WhatsApp или позвоните: какая машина нужна и на какой бюджет.</p></div></li>
+            <li class="peak__step"><span class="peak__dot" aria-hidden="true">2</span><div><h3 data-i18n="pk2">Подбор</h3><p data-i18n-html="pk2t">Менеджер предложит китайские машины по оптовым ценам, новые и с пробегом.</p></div></li>
+            <li class="peak__step"><span class="peak__dot" aria-hidden="true">3</span><div><h3 data-i18n="pk3">Кредит</h3><p data-i18n-html="pk3t">Поможем подать заявку. Условия и решение&nbsp;— за банком.</p></div></li>
+            <li class="peak__step"><span class="peak__dot" aria-hidden="true">4</span><div><h3 data-i18n="pk4">Оформление</h3><p data-i18n-html="pk4t">Документы готовим за день, можно полностью онлайн. Гарантию обсуждаем до покупки.</p></div></li>
+            <li class="peak__step"><span class="peak__dot" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3.5"/></svg></span><div><h3 data-i18n="pk5">Ключи</h3><p data-i18n-html="pk5t">Вас ждут машина с бантом и подарки. Какие подарки, скажем до покупки.</p></div></li>
+          </ol>
+        </div>
+        <!-- На вершине: кроссовер приезжает и остаётся, на нём завязывается бант (car.js, data-stay) -->
+        <div class="pass"><div class="c3" data-move="pass" data-stay data-car='{"body": "family", "color": "#eef1f4", "roof": "#eef1f4", "accent": "#1f86c9", "plate": "EVEREST AUTO", "seats": "#5b4a3e", "yaw": 0.5, "bow": true, "bowColor": "#1f86c9", "mirror": 0, "metal": 0.12, "view": 6.7}' aria-hidden="true"><img src="img/car2.webp?v=3" width="1400" height="700" alt="" loading="lazy"></div></div>
+      </div>
+    </section>
+
+    <!-- ========== Контакты ========== -->
+    <section class="section contacts" id="contacts" aria-labelledby="contTitle">
+      <div class="wrap contacts__grid">
+        <div class="contacts__main reveal">
+          <h2 class="sec-title" id="contTitle" data-i18n-html="contTitle">Приезжайте <em>посмотреть вживую</em></h2>
+          <dl class="info">
+            <div><dt data-i18n="addrT">Адрес</dt><dd data-i18n="addr">Астана, ул. Ахмет Байтурсынулы, 29а, 1 этаж</dd></div>
+            <div><dt data-i18n="hoursT">Часы</dt><dd data-i18n="hours">Ежедневно 10:00–20:00</dd></div>
+            <div id="phoneRow" hidden><dt data-i18n="phoneT">Телефон</dt><dd><a class="phone-link" id="phoneLink" href="#"></a></dd></div>
+          </dl>
+          <div class="contacts__btns">
+            <a class="btn btn--accent wa-link" href="#" target="_blank" rel="noopener" data-wa="general" data-i18n="ctaWa">Написать в WhatsApp</a>
+            <a class="btn btn--ghost" id="gisRoute" href="#" target="_blank" rel="noopener" data-i18n="route">Маршрут в 2ГИС</a>
+          </div>
+          <!-- Отзывы: только рейтинг и ссылка в 2ГИС, тексты отзывов не возвращать -->
+          <div class="contacts__links">
+            <a class="insta" id="rating" href="https://2gis.kz/astana/firm/70000001114760915/tab/reviews" target="_blank" rel="noopener"><b>5,0</b><span class="hero__stars" aria-hidden="true">★★★★★</span><span data-i18n="revsAll">Оставить отзыв в 2ГИС</span></a>
+          <a class="insta" href="https://www.instagram.com/everest_auto_01/" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
+            @everest_auto_01
+          </a>
+          </div>
+        </div>
+        <div class="map reveal">
+          <iframe id="mapFrame" title="Карта: Everest Auto" loading="lazy" tabindex="-1"></iframe>
+          <span class="map__pin" aria-hidden="true"></span>
+          <small class="map__copy">© OpenStreetMap</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__in">
+      <span>© Everest Auto, Астана</span>
+      <span class="footer__demo" data-i18n="footDemo">Демо-версия сайта. Машины и цены условные.</span>
+    </div>
+  </footer>
+
+  <!-- Окна: кредит, продажа, подбор. Открываются «волной» от нажатой карточки, ссылка …/#credit открывает окно сразу -->
+  <div class="win" id="credit" role="dialog" aria-modal="true" aria-labelledby="credTitle" hidden>
+    <span class="win__wave" aria-hidden="true"></span>
+    <button type="button" class="win__x" data-wclose aria-label="Закрыть" data-i18n-aria="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="win__in"><div class="win__grid">
+        <div class="win__text rise">
           <h2 class="sec-title" id="credTitle" data-i18n-html="credTitle">Посчитайте платёж <em>до визита</em></h2>
           <p class="sec-lead" data-i18n="credLead">Выберите цену машины, взнос и срок. Взнос можно поставить на ноль — салон оформляет кредит и без первоначального взноса.</p>
           <ul class="ticks">
@@ -299,7 +340,7 @@
             <li data-i18n="credT3">Без первоначального взноса и справки о доходах</li>
           </ul>
         </div>
-        <form class="calc reveal" id="calc" onsubmit="return false">
+        <form class="calc rise" style="--i:1" id="calc" onsubmit="return false">
           <div class="calc__row">
             <label for="cPrice" data-i18n="cPrice">Цена авто</label>
             <output id="cPriceOut"></output>
@@ -321,57 +362,17 @@
           </div>
           <a class="btn btn--accent btn--wide wa-link" href="#" target="_blank" rel="noopener" data-wa="credit" data-i18n="cSend">Отправить расчёт менеджеру</a>
         </form>
-      </div>
-    </section>
+    </div></div>
+  </div>
 
-    <section class="section why" id="way" aria-labelledby="whyTitle">
-      <div class="wrap">
-        <div class="peak" id="peak">
-          <div class="peak__head reveal">
-            <h2 class="sec-title" id="whyTitle" data-i18n-html="whyTitle">Восхождение <em>к&nbsp;ключам</em></h2>
-            <p class="sec-lead" data-i18n="whyLead">Пять шагов: от первого сообщения до вершины.</p>
-          </div>
-          <div class="peak__scene" id="peakScene" aria-hidden="true">
-            <svg class="peak__land"><defs><linearGradient id="pkG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient></defs><path class="peak__far"/><path class="peak__near"/><path class="peak__hill" fill="url(#pkG)"/><path class="peak__line"/></svg>
-            <div class="peak__trail"><svg><path/></svg></div>
-            <span class="peak__flag"><i><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3.5"/></svg></i></span>
-            <svg class="peak__car" viewBox="0 0 64 34"><path d="M4 22V14c0-1 .6-2 2-2.300l5-.7 5-7.500C17 2.300 18 2 19.500 2H50c2 0 3 .7 3.600 2.200L56 11l3.500 1c1 .4 1.500 1 1.500 2v8Z" fill="#c4622d"/><path d="M15.500 11 19.500 5H30v6ZM33 5h14.500l3 6H33Z" fill="#12283a"/><path d="M4 19h57v4H4Z" fill="#1b2b38"/><circle cx="17" cy="25" r="7" fill="#12202c"/><circle cx="17" cy="25" r="3.200" fill="#cfdbe4"/><circle cx="48" cy="25" r="7" fill="#12202c"/><circle cx="48" cy="25" r="3.200" fill="#cfdbe4"/><path d="M57.500 13.500h3.500v3h-3.500Z" fill="#dff3ff"/></svg>
-          </div>
-          <ol class="peak__steps">
-            <li class="peak__step"><span class="peak__dot" aria-hidden="true">1</span><div><h3 data-i18n="pk1">Заявка</h3><p data-i18n-html="pk1t">Напишите в WhatsApp или позвоните: какая машина нужна и на какой бюджет.</p></div></li>
-            <li class="peak__step"><span class="peak__dot" aria-hidden="true">2</span><div><h3 data-i18n="pk2">Подбор</h3><p data-i18n-html="pk2t">Менеджер предложит китайские машины по оптовым ценам, новые и с пробегом.</p></div></li>
-            <li class="peak__step"><span class="peak__dot" aria-hidden="true">3</span><div><h3 data-i18n="pk3">Кредит</h3><p data-i18n-html="pk3t">Поможем подать заявку. Условия и решение&nbsp;— за банком.</p></div></li>
-            <li class="peak__step"><span class="peak__dot" aria-hidden="true">4</span><div><h3 data-i18n="pk4">Оформление</h3><p data-i18n-html="pk4t">Документы готовим за день, можно полностью онлайн. Гарантию обсуждаем до покупки.</p></div></li>
-            <li class="peak__step"><span class="peak__dot" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3.5"/></svg></span><div><h3 data-i18n="pk5">Ключи</h3><p data-i18n-html="pk5t">Вершина! Машина с бантом ждёт вас в салоне.</p></div></li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== Вручение: бант и подарки ========== -->
-    <section class="section gift" id="gift" aria-labelledby="giftTitle">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <h2 class="sec-title" id="giftTitle" data-i18n-html="giftTitle">Ключи — <em>с бантом и подарками</em></h2>
-          <p class="sec-lead" data-i18n="giftLead">Покупку в Everest Auto завершают торжественно: бант на машине, ключи и подарки.</p>
-          <ul class="ticks">
-            <li data-i18n="giftT1">Какие подарки положены к вашей машине, менеджер скажет до покупки</li>
-          </ul>
-        </div>
-        
-        <div class="pass"><div class="c3" data-move="pass" data-car='{"body": "family", "color": "#eef1f4", "roof": "#eef1f4", "accent": "#1f86c9", "plate": "EVEREST AUTO", "seats": "#5b4a3e", "yaw": 0.5, "bow": true, "bowColor": "#1f86c9", "mirror": 0, "metal": 0.12, "view": 6.7}' aria-hidden="true"><img src="img/car2.webp?v=3" width="1400" height="700" alt="" loading="lazy"></div></div>
-      </div>
-    </section>
-
-    <!-- ========== Продать авто: trade-in, комиссия, выкуп — один раздел, одна форма (выбор попадает в сообщение WhatsApp) ========== -->
-    <section class="section swap" id="sell" aria-labelledby="sellTitle">
-      <div class="wrap">
-        <div class="sec-head reveal">
+  <div class="win" id="sell" role="dialog" aria-modal="true" aria-labelledby="sellTitle" hidden>
+    <span class="win__wave" aria-hidden="true"></span>
+    <button type="button" class="win__x" data-wclose aria-label="Закрыть" data-i18n-aria="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="win__in"><div class="win__grid">
+        <div class="win__text rise">
           <h2 class="sec-title" id="sellTitle" data-i18n-html="sellTitle">Продайте своё авто&nbsp;— <em>как вам удобнее</em></h2>
           <p class="sec-lead" data-i18n="sellLead">Выберите вариант и напишите, что за машина. Менеджер ответит в WhatsApp.</p>
-        </div>
-        <div class="swap__cols">
-          <div class="swap__opts reveal" role="radiogroup" aria-labelledby="sellTitle">
+          <div class="swap__opts" role="radiogroup" aria-labelledby="sellTitle">
             <label class="swap__opt"><input type="radio" name="mode" value="trade" form="sellForm" checked>
               <span class="swap__card"><span class="swap__ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M5 17h33m0 0-8-8m8 8-8 8M43 32H10m0 0 8-8m-8 8 8 8"/></svg></span><span class="swap__txt"><b data-i18n="sw1">Trade-in</b><span data-i18n-html="sw1t">Старая машина идёт в зачёт новой. По акции&nbsp;— до 1,5&nbsp;млн&nbsp;₸ к оценке, условия уточняйте.</span></span><i class="swap__check" aria-hidden="true"></i></span></label>
             <label class="swap__opt"><input type="radio" name="mode" value="comm" form="sellForm">
@@ -379,7 +380,9 @@
             <label class="swap__opt"><input type="radio" name="mode" value="cash" form="sellForm">
               <span class="swap__card"><span class="swap__ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="14" width="34" height="21" rx="4"/><path d="M19 19h10M24 19v12M19 23h10"/></svg></span><span class="swap__txt"><b data-i18n="sw3">Выкуп</b><span data-i18n-html="sw3t">Не хотите ждать покупателя? Оценим машину и выкупим её сами&nbsp;— деньги сразу.</span></span><i class="swap__check" aria-hidden="true"></i></span></label>
           </div>
-          <form class="form sell__form reveal" id="sellForm" novalidate>
+          <p class="swap__more" id="sellMore" aria-hidden="true"></p>
+        </div>
+          <form class="form sell__form rise" style="--i:1" id="sellForm" novalidate>
             <h3 class="form__title" id="sellFormT" aria-live="polite">Заявка на trade-in</h3>
             <div class="form__grid">
               <label class="field">
@@ -406,62 +409,42 @@
             <p class="form__ok" role="status" data-i18n="formOk" hidden>Готово! Открыли WhatsApp с вашей заявкой — осталось нажать «Отправить».</p>
             <p class="form__note" id="sellNote"></p>
           </form>
-        </div>
-      </div>
-    </section>
+    </div></div>
+  </div>
 
-    <!-- ========== Отзывы: только рейтинг и кнопка в 2ГИС. Тексты отзывов убраны по просьбе пользователя 23.12.2026, не возвращать ========== -->
-    <section class="section revs" id="reviews" aria-labelledby="revsTitle">
-      <div class="wrap">
-        <div class="gis reveal">
-          <div class="gis__score">
-            <b class="gis__num">5,0</b>
-            <span class="gis__stars" style="--p:100%"><svg viewBox="0 0 120 24" aria-hidden="true"><g transform="translate(0 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(24 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(48 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(72 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(96 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g></svg><span><svg viewBox="0 0 120 24" aria-hidden="true"><g transform="translate(0 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(24 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(48 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(72 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(96 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g></svg></span></span>
-            <span class="gis__k" data-i18n="ratingT">Рейтинг в 2ГИС</span>
-          </div>
-          <div class="gis__body">
-            <h2 class="sec-title" id="revsTitle" data-i18n-html="revsTitle">Были у нас? <em>Расскажите, как прошло</em></h2>
-            <p class="sec-lead" data-i18n="revsLead">Ваш отзыв поможет тем, кто сейчас выбирает машину. Там же, в 2ГИС, можно почитать, что пишут другие.</p>
-            <a class="btn btn--accent gis__btn" id="rating" href="https://2gis.kz/astana/firm/70000001114760915/tab/reviews" target="_blank" rel="noopener"><span data-i18n="revsAll">Оставить отзыв в 2ГИС</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          </div>
+  <div class="win" id="pick" role="dialog" aria-modal="true" aria-labelledby="pickTitle" hidden>
+    <span class="win__wave" aria-hidden="true"></span>
+    <button type="button" class="win__x" data-wclose aria-label="Закрыть" data-i18n-aria="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="win__in"><div class="win__grid">
+        <div class="win__text rise">
+          <h2 class="sec-title" id="pickTitle" data-i18n="pickT">Не нашли нужную машину?</h2>
+          <p class="sec-lead" data-i18n="pickLead">Напишите, что ищете и на какой бюджет, — подберём из машин на площадке и напишем, когда появится подходящая.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- ========== Контакты ========== -->
-    <section class="section contacts" id="contacts" aria-labelledby="contTitle">
-      <div class="wrap contacts__grid">
-        <div class="contacts__main reveal">
-          <h2 class="sec-title" id="contTitle" data-i18n-html="contTitle">Приезжайте <em>посмотреть вживую</em></h2>
-          <dl class="info">
-            <div><dt data-i18n="addrT">Адрес</dt><dd data-i18n="addr">Астана, ул. Ахмет Байтурсынулы, 29а, 1 этаж</dd></div>
-            <div><dt data-i18n="hoursT">Часы</dt><dd data-i18n="hours">Ежедневно 10:00–20:00</dd></div>
-            <div id="phoneRow" hidden><dt data-i18n="phoneT">Телефон</dt><dd><a class="phone-link" id="phoneLink" href="#"></a></dd></div>
-          </dl>
-          <div class="contacts__btns">
-            <a class="btn btn--accent wa-link" href="#" target="_blank" rel="noopener" data-wa="general" data-i18n="ctaWa">Написать в WhatsApp</a>
-            <a class="btn btn--ghost" id="gisRoute" href="#" target="_blank" rel="noopener" data-i18n="route">Маршрут в 2ГИС</a>
-          </div>
-          <a class="insta" href="https://www.instagram.com/everest_auto_01/" target="_blank" rel="noopener">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
-            @everest_auto_01
-          </a>
-        </div>
-        <div class="map reveal">
-          <iframe id="mapFrame" title="Карта: Everest Auto" loading="lazy" tabindex="-1"></iframe>
-          <span class="map__pin" aria-hidden="true"></span>
-          <small class="map__copy">© OpenStreetMap</small>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer__in">
-      <span>© Everest Auto, Астана</span>
-      <span class="footer__demo" data-i18n="footDemo">Демо-версия сайта. Машины и цены условные.</span>
-    </div>
-  </footer>
+        <form class="form pickreq__form rise" style="--i:1" id="pickForm" novalidate>
+            <label class="field field--wide">
+              <span data-i18n="pWish">Какую машину ищете</span>
+              <input name="wish" autocomplete="off" required maxlength="80" placeholder="Например, Toyota Camry не старше 2019" data-i18n-ph="pWishPh">
+              <em class="field__err" data-i18n="errWish">Напишите хотя бы марку или тип машины</em>
+            </label>
+            <label class="field">
+              <span data-i18n="pBudget">Бюджет до, ₸</span>
+              <input name="budget" inputmode="numeric" maxlength="14" placeholder="12 000 000">
+            </label>
+            <label class="field">
+              <span data-i18n="pBody">Кузов</span>
+              <select name="body">
+                <option value="" data-i18n="pBodyAny">Любой</option>
+                <option value="sedan">Седан</option>
+                <option value="suv">Кроссовер</option>
+                <option value="hatch">Хэтчбек</option>
+                <option value="van">Минивэн</option>
+              </select>
+            </label>
+            <button class="btn btn--accent btn--wide" type="submit" data-i18n="pickSend">Подобрать в WhatsApp</button>
+            <p class="form__ok" role="status" data-i18n="formOk" hidden>Готово! Открыли WhatsApp с вашей заявкой — осталось нажать «Отправить».</p>
+        </form>
+    </div></div>
+  </div>
 
   <!-- Карточка машины -->
   <div class="modal" id="modal" hidden>
@@ -534,8 +517,8 @@
     <button type="button" class="lb__x" id="lbX" aria-label="Закрыть" data-i18n-aria="close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <script src="data.js?v=3" defer></script>
-  <script src="i18n.js?v=11" defer></script>
-  <script src="script.js?v=11" defer></script>
-  <script type="module" src="car.js?v=8"></script>
+  <script src="i18n.js?v=12" defer></script>
+  <script src="script.js?v=12" defer></script>
+  <script type="module" src="car.js?v=9"></script>
 </body>
 </html>

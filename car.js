@@ -13,7 +13,7 @@ const left0 = (e) => { let x = 0; for (; e; e = e.offsetParent) x += e.offsetLef
 
 function run(box) {
   const o = JSON.parse(box.dataset.car), move = box.dataset.move || 'drive', hero = move !== 'pass', yaw = o.yaw ?? 0.6, view = o.view || 5.6;
-  const slope = move === 'climb' ? +(box.dataset.slope || 9) * Math.PI / 180 : 0;
+  const stay = 'stay' in box.dataset, slope = move === 'climb' ? +(box.dataset.slope || 9) * Math.PI / 180 : 0;
   let c3 = null, begun = false, came = 1, pos = 0, vel = 0, raf = 0, last = 0, t0 = 0, path = 0, G = null, shown = false;
   const MS = move === 'road' ? 4000 : 3600;
   const LAG = 0.75, TOP = hero ? (move === 'turn' ? 0.29 : 0.4) : 0.15;   // запаздывание за прокруткой (с) и предел скорости (доля пути в секунду)
@@ -35,7 +35,7 @@ function run(box) {
       }
       box.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(slope * 180 / Math.PI).toFixed(2)}deg) scale(${s.toFixed(4)})`;
     } else {
-      const a = 1 - Math.sin(clamp((pos - 0.02) / 0.32) * Math.PI / 2), b = Math.pow(clamp((pos - 0.57) / 0.42), 1.5);
+      const a = 1 - Math.sin(clamp((pos - 0.02) / 0.32) * Math.PI / 2), b = stay ? 0 : Math.pow(clamp((pos - 0.57) / 0.42), 1.5);   // data-stay — приехала и осталась
       x = a * (G.vw - G.x + 20) - b * (G.x + G.w + 20); roll = -x / G.px; turn = Math.max(inOut(a), clamp(b * 3)); to = b > 0 ? 0 : 0.05;
       // стоит посередине — медленно поворачивается вслед за прокруткой
       box.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
