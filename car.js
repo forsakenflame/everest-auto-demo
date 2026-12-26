@@ -4,7 +4,8 @@
      drive — приехала справа, при прокрутке уезжает влево;  climb — то же, но в гору;
      turn  — сначала поворачивается вокруг себя, потом уезжает;  road — подъезжает издалека по дороге, уезжает мимо зрителя;
      pass  — для блоков ниже: въезжает справа, постоит посередине и уезжает влево, всё — от прокрутки;
-             остановилась — моргает фарами и на ней завязывается бант. */
+             остановилась — моргает фарами и на ней завязывается бант.
+     data-stay — к прокрутке не привязана: приезжает один раз сама, когда блок показался, и остаётся. */
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), inOut = (t) => t * t * (3 - 2 * t), outCubic = (t) => 1 - (1 - t) ** 3;
 let lib; const load = () => lib || (lib = import('./car3d.js?v=5'));
@@ -39,13 +40,16 @@ function run(box) {
         y = x * Math.tan(slope);
       }
       box.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(slope * 180 / Math.PI).toFixed(2)}deg) scale(${s.toFixed(4)})`;
+    } else if (stay) {
+      x = came * (G.vw - G.x + 20); roll = -x / G.px; turn = inOut(clamp(came * 1.6)); to = 0.05;
+      box.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
     } else {
-      const a = 1 - Math.sin(clamp((pos - 0.02) / 0.32) * Math.PI / 2), b = stay ? 0 : Math.pow(clamp((pos - 0.57) / 0.42), 1.5);   // data-stay — приехала и осталась
+      const a = 1 - Math.sin(clamp((pos - 0.02) / 0.32) * Math.PI / 2), b = Math.pow(clamp((pos - 0.57) / 0.42), 1.5);
       x = a * (G.vw - G.x + 20) - b * (G.x + G.w + 20); roll = -x / G.px; turn = Math.max(inOut(a), clamp(b * 3)); to = b > 0 ? 0 : 0.05;
       // стоит посередине — медленно поворачивается вслед за прокруткой
       box.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
     }
-    if (!hero && begun) {
+    if (!hero && !stay && begun) {
       if (!shown && pos > 0.31 && pos < 0.7) { shown = true; if (c3) c3.present(); }
       else if (shown && (pos < 0.12 || pos > 0.95)) { shown = false; if (c3) c3.hide(); }   // уехала за край — в следующий раз всё повторится
     }
@@ -71,8 +75,21 @@ function run(box) {
     const m = await load(); let k = await m.createCar(box, { ...o, view, yaw, ...(hero ? {} : { breath: still }), onLost: () => { c3 = null; } });
     k.face(yaw); if (!hero && !calm && !shown) k.hide(); c3 = k; pose = ''; if (begun) place();
   };
+  // приезд без привязки к прокрутке
+  const arrive = () => {
+    const t1 = performance.now(), ms = 2600;
+    const go = (now) => { came = 1 - outCubic(clamp((now - t1) / ms)); place(); if (came > 0) requestAnimationFrame(go); else { shown = true; if (c3) c3.present(); } };
+    requestAnimationFrame(go);
+  };
   const begin = () => {
-    if (begun) return; begun = true; measure(); pos = target();
+    if (begun) return; begun = true; measure();
+    if (stay) {
+      box.classList.add('is-on'); place();
+      new ResizeObserver(() => { measure(); place(); }).observe(document.documentElement);
+      new IntersectionObserver((e, io) => { if (e.some((x) => x.isIntersecting)) { io.disconnect(); arrive(); } }, { threshold: 0.5 }).observe(box.parentElement);
+      return;
+    }
+    pos = target();
     path = G.vw - G.x + 30;
     if (hero && pos < 0.05) { came = 0; t0 = last = performance.now(); if (c3) c3.driveIn(MS, 0, move === 'road' ? 1.25 : 0); }
     box.classList.add('is-on'); place(); wake();
