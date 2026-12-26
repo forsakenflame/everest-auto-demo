@@ -554,21 +554,21 @@ function shadowMap() {
 
 // сборка по кусочкам: между ними страница успевает отвечать на прокрутку и нажатия
 const cache = {};
-const breath = () => new Promise((ok) => setTimeout(ok, 0));
-async function parts(id) {
+const breath0 = () => new Promise((ok) => setTimeout(ok, 0));
+async function parts(id, breath = breath0) {
   if (cache[id]) return cache[id];
   return (cache[id] = (async () => {
     const S = { id, ...SPECS[id] }, G = shape(S), P = { S, G };
     P.body = bodyGeo(G); await breath(); P.cabin = cabinGeo(G); await breath(); P.w = wheelParts(S); await breath(); P.t = detail(S, G); await breath();
-    P.side = sideMap(S, G); P.front = endMap(S.F); P.rear = endMap(S.B); P.glass = glassMap(S, G); P.shadow = shadowMap(); await breath();
+    P.side = sideMap(S, G); await breath(); P.front = endMap(S.F); P.rear = endMap(S.B); await breath(); P.glass = glassMap(S, G); P.shadow = shadowMap(); await breath();
     return P;
   })());
 }
 
 /* Создать машину в элементе host. Возвращает (Promise) управление или ошибку (тогда остаётся SVG). */
-export async function createCar(host, { body = 'suv', color = '#4a4f55', roof = null, film = 'gloss', yaw = 0.6, accent = '#0f8f86', bowColor = '#c4121f', finColor = '#a9aeb4', seats = '#a08d78', plate = '', rimColor = '#c3c8ce', bow: withBow = false, view = 6.2, exposure = 1.12, metal = 0.62, mirror = 0.3, shadow = 1, drag: canDrag = true, onLost } = {}) {
+export async function createCar(host, { breath = breath0, body = 'suv', color = '#4a4f55', roof = null, film = 'gloss', yaw = 0.6, accent = '#0f8f86', bowColor = '#c4121f', finColor = '#a9aeb4', seats = '#a08d78', plate = '', rimColor = '#c3c8ce', bow: withBow = false, view = 6.2, exposure = 1.12, metal = 0.62, mirror = 0.3, shadow = 1, drag: canDrag = true, onLost } = {}) {
   if (withBow) SPECS[body + '+'] = { ...SPECS[body], bow: SPECS[body].bowAt, rack: 0, rails: 0 };
-  const P = await parts(body + (withBow ? '+' : '')), S = P.S, { WF, WR, WY } = S, ARCH = S.ARCH;
+  const P = await parts(body + (withBow ? '+' : ''), breath), S = P.S, { WF, WR, WY } = S, ARCH = S.ARCH;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = exposure;

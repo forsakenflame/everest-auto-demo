@@ -7,14 +7,19 @@
              остановилась — моргает фарами и на ней завязывается бант. */
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), inOut = (t) => t * t * (3 - 2 * t), outCubic = (t) => 1 - (1 - t) ** 3;
-let lib; const load = () => lib || (lib = import('./car3d.js?v=4'));
+let lib; const load = () => lib || (lib = import('./car3d.js?v=5'));
 const top0 = (e) => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
 const left0 = (e) => { let x = 0; for (; e; e = e.offsetParent) x += e.offsetLeft; return x; };
+
+// Машину ниже первого экрана собираем по кусочкам и только пока страницу не листают: иначе прокрутка дёргается.
+let moved = 0; addEventListener('scroll', () => { moved = performance.now(); }, { passive: true });
+const nap = (ms) => new Promise((ok) => setTimeout(ok, ms));
+const still = async () => { const t = performance.now(); do await nap(50); while (performance.now() - moved < 200 && performance.now() - t < 5000); };
 
 function run(box) {
   const o = JSON.parse(box.dataset.car), move = box.dataset.move || 'drive', hero = move !== 'pass', yaw = o.yaw ?? 0.6, view = o.view || 5.6;
   const stay = 'stay' in box.dataset, slope = move === 'climb' ? +(box.dataset.slope || 9) * Math.PI / 180 : 0;
-  let c3 = null, begun = false, came = 1, pos = 0, vel = 0, raf = 0, last = 0, t0 = 0, path = 0, G = null, shown = false;
+  let c3 = null, begun = false, came = 1, pos = 0, vel = 0, raf = 0, last = 0, t0 = 0, path = 0, G = null, shown = false, pose = '', stale = true;
   const MS = move === 'road' ? 4000 : 3600;
   const LAG = 0.75, TOP = hero ? (move === 'turn' ? 0.29 : 0.4) : 0.15;   // запаздывание за прокруткой (с) и предел скорости (доля пути в секунду)
   const measure = () => { const vw = document.documentElement.clientWidth; G = { vw, vh: innerHeight, w: box.offsetWidth, h: box.offsetHeight, x: left0(box), y: top0(box) }; G.px = G.w / view; };
@@ -44,12 +49,13 @@ function run(box) {
       if (!shown && pos > 0.31 && pos < 0.7) { shown = true; if (c3) c3.present(); }
       else if (shown && (pos < 0.12 || pos > 0.95)) { shown = false; if (c3) c3.hide(); }   // уехала за край — в следующий раз всё повторится
     }
-    if (c3) c3.follow(turn, roll, to);
-    box.style.visibility = Math.abs(x) > G.vw + G.w ? 'hidden' : '';
+    const gone = Math.abs(x) > G.vw + G.w, now = `${turn.toFixed(4)} ${roll.toFixed(3)} ${to}`;
+    if (c3 && !gone && now !== pose) { pose = now; c3.follow(turn, roll, to); }   // стоит или за краем — 3D не перерисовываем
+    box.style.visibility = gone ? 'hidden' : '';
   };
   const frame = (now) => {
     raf = 0; const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
-    let busy = false;
+    let busy = false; const p0 = pos, c0 = came;
     if (came < 1) { came = outCubic(clamp((now - t0) / MS)); if (now - t0 >= MS) came = 1; else busy = true; }
     // Машина «с весом»: мягко трогается, мягко останавливается и не едет быстрее TOP, как бы резко ни листали.
     const to = target(), w = 2 / LAG, q = 1 / (1 + w * dt + 0.48 * (w * dt) ** 2 + 0.235 * (w * dt) ** 3);
@@ -57,13 +63,13 @@ function run(box) {
     vel = (vel - w * g) * q; pos = pos - d + (d + g) * q;
     if ((to - was) * (pos - to) > 0 || (Math.abs(to - pos) < 0.0006 && Math.abs(vel) < 0.004)) { pos = to; vel = 0; }
     if (pos !== to) busy = true;
-    place(); if (busy) wake();
+    if (stale || pos !== p0 || came !== c0) { stale = false; place(); } if (busy) wake();
   };
   const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
   const kick = () => { if (begun && !raf) { last = performance.now(); wake(); } };
   const make = async () => {
-    const m = await load(); let k = await m.createCar(box, { ...o, view, yaw, onLost: () => { c3 = null; } });
-    k.face(yaw); if (!hero && !calm && !shown) k.hide(); c3 = k; if (begun) place();
+    const m = await load(); let k = await m.createCar(box, { ...o, view, yaw, ...(hero ? {} : { breath: still }), onLost: () => { c3 = null; } });
+    k.face(yaw); if (!hero && !calm && !shown) k.hide(); c3 = k; pose = ''; if (begun) place();
   };
   const begin = () => {
     if (begun) return; begun = true; measure(); pos = target();
@@ -71,7 +77,7 @@ function run(box) {
     if (hero && pos < 0.05) { came = 0; t0 = last = performance.now(); if (c3) c3.driveIn(MS, 0, move === 'road' ? 1.25 : 0); }
     box.classList.add('is-on'); place(); wake();
     addEventListener('scroll', kick, { passive: true });
-    new ResizeObserver(() => { measure(); kick(); }).observe(document.documentElement);
+    new ResizeObserver(() => { measure(); stale = true; kick(); }).observe(document.documentElement);
   };
   box.car = () => c3; // для примерки цвета
   if (calm) { box.classList.add('is-on'); make().catch(() => {}); return; }
@@ -81,7 +87,10 @@ function run(box) {
     document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
   } else {
     begin();
-    new IntersectionObserver((e, io) => { if (e.some((x) => x.isIntersecting)) { io.disconnect(); make().then(place).catch(() => {}); } }, { rootMargin: '900px 0px' }).observe(box.parentElement);
+    // готовим заранее: через 7 с после открытия (первая машина уже приехала) или когда до блока осталось два-три экрана
+    let asked = false; const ask = () => { if (!asked) { asked = true; make().then(place).catch(() => {}); } };
+    const soon = () => setTimeout(ask, 7000); document.readyState === 'complete' ? soon() : addEventListener('load', soon, { once: true });
+    new IntersectionObserver((e, io) => { if (e.some((x) => x.isIntersecting)) { io.disconnect(); ask(); } }, { rootMargin: '1800px 0px' }).observe(box.parentElement);
   }
 }
 document.querySelectorAll('.c3').forEach(run);
