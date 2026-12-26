@@ -1410,8 +1410,26 @@
   /* ---------- Карта и ссылки 2ГИС ---------- */
   const m = CFG.map || {};
   if (m.lat && m.lon) {
-    const dx = 0.006, dy = 0.0032;
-    $('#mapFrame').src = `https://www.openstreetmap.org/export/embed.html?bbox=${m.lon - dx},${m.lat - dy},${m.lon + dx},${m.lat + dy}&layer=mapnik`;
+    // Карта — обычные картинки, а не вставленная страница: та на iPhone забирала свайп себе, и сайт под пальцем не листался
+    const box = $('#mapFrame'), Z = 16, n = 2 ** Z, r = m.lat * Math.PI / 180;
+    const tx = (m.lon + 180) / 360 * n, ty = (1 - Math.asinh(Math.tan(r)) / Math.PI) / 2 * n, have = new Set();
+    const tiles = () => {
+      const w = box.clientWidth / 512, h = box.clientHeight / 512;
+      if (!w || !h) return;
+      for (let x = Math.floor(tx - w); x <= Math.floor(tx + w); x++) for (let y = Math.floor(ty - h); y <= Math.floor(ty + h); y++) {
+        const id = `${x}/${y}`;
+        if (have.has(id)) continue;
+        have.add(id);
+        const im = new Image(256, 256);
+        im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false;
+        im.style.left = `calc(50% + ${Math.round((x - tx) * 256)}px)`; im.style.top = `calc(50% + ${Math.round((y - ty) * 256)}px)`;
+        im.onerror = () => im.remove();
+        im.src = `https://tile.openstreetmap.org/${Z}/${id}.png`;
+        box.append(im);
+      }
+    };
+    tiles();
+    if ('ResizeObserver' in window) new ResizeObserver(tiles).observe(box);
   }
   if (CFG.gis) {
     $('#heroRating').href = CFG.gis + '/tab/reviews';
