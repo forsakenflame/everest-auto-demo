@@ -1,5 +1,5 @@
 /* 3D-машины Everest Auto (three.js): своя модель, без логотипов. Только для этого сайта.
-   trek — внедорожник первого экрана (по мотивам Deepal G318), family — семейный кроссовер с бантом во вручении и в каталоге.
+   summit — электрокроссовер первого экрана, свой рисунок, family — семейный кроссовер с бантом во вручении и в каталоге.
    Какой ставить — data-car в index.html. Нет WebGL или библиотека не загрузилась — остаётся картинка.
    Метры; перёд машины смотрит в сторону −x, земля y = 0. */
 import * as THREE from 'three';
@@ -52,30 +52,27 @@ const C = (...n) => { const a = []; for (let i = 0; i < n.length; i += 2) a.push
 // lo/hi — нижний и верхний край выреза: [метры от середины вдоль бампера, высота]
 const LOW = C(0, 0.935, 0.12, 0.985, 0.3, 0.965, 0.62, 0.968, 1, 1), UP = C(0, 1, 0.35, 0.968, 0.7, 0.95, 1, 0.915);
 const SPECS = {
-  // экспедиционный внедорожник: закрытый нос, фары-скобы, силовой бампер, платформа с прожекторами
-  trek: {
-    HL: 2.27, HW: 0.99, fend: 0.012, WF: -1.42, WR: 1.38, WY: 0.44, ARCH: 0.492, clad: 0.085, sill: 0.17, flare: 0.065, hips: 0.03, hood: 0.036, hoodW: 0.68, sweepF: 0.14, sweepP: 4, sweepR: 0.09, grip: 0.045, endBlack: 0.6, R: 0.06, step: 1, tint: 0.24,
-    sculpt: [[0.36, 0.2, -0.034], [0.74, 0.08, 0.012]],
-    bot: C(-2.27, 0.52, -1.9, 0.48, -1, 0.39, 1, 0.39, 1.85, 0.5, 2.27, 0.54), top: C(-2.27, 1.2, -2.1, 1.235, -1.6, 1.262, -1.1, 1.275, 0, 1.265, 1.2, 1.285, 2, 1.31, 2.27, 1.3),
-    crease: C(-2.27, 1.07, -1.6, 1.09, 0, 1.095, 1.2, 1.11, 2, 1.12, 2.27, 1.12), half: C(-2.27, 0.935, -2, 0.955, -1.4, 0.965, 0, 0.95, 1.4, 0.97, 1.9, 0.955, 2.27, 0.92),
-    nose: C(0, 0.08, 0.2, 0.01, 0.4, 0, 0.72, 0.005, 0.9, 0.025, 1, 0.07), tail: C(0, 0.08, 0.25, 0.01, 0.5, 0, 0.8, 0.015, 1, 0.05), low: C(0, 0.955, 0.12, 0.985, 0.4, 0.98, 0.8, 0.988, 1, 1), up: C(0, 1, 0.3, 0.975, 0.7, 0.955, 1, 0.93),
-    roof: C(-1.0, 1.72, -0.5, 1.875, 0, 1.915, 0.8, 1.915, 1.6, 1.89, 2.3, 1.84), cab: { x0b: -1.12, x0t: -0.55, x1b: 2.21, x1t: 1.98, zb: 0.89, zt: 0.735, tp: 0.06, bow: 0.08, pf: 1.05 },
-    win: { a: 0.06, d: 0.3, kick: 0.12, eave: 0.13, belt: 0.055, trim: 'black' }, doors: [-0.78, 0.3, 1.3], mirror: [-0.64, 1.41, 1.0], mirrorMat: 'gloss', seat: [0.0, 1.11, 1.04], bowAt: [0.35, 1], pano: 0.8, rw: [0.26, 0.88],
-    deckRack: [-0.46, 1.62, 0.66], spare: [2.25, 1.1], armor: 1,
-    wheel: { n: 5, rim: 0.25, block: 1, face: [C(0.16, -0.036, 0.52, -0.036, 1, -0.125, 1, -0.052, 0.62, -0.006, 0.62, 0.006, 1, 0.052, 1, 0.125, 0.52, 0.036, 0.16, 0.036)], web: C(0.18, -0.014, 1, -0.03, 1, 0.03, 0.18, 0.014) },
-    F: { plate: 0.665,
-      black: [C(0, 0.1, 1.44, 0.1, 1.44, 0.76, 0.98, 0.76, 0.8, 0.78, 0.62, 0.83, 0, 0.83)],
+  // современный электрокроссовер: гладкий закрытый нос, тонкая световая линия во всю ширину, свет-«вершины» по углам, чёрная крыша, ручки заподлицо
+  summit: {
+    HL: 2.38, HW: 0.985, fend: 0.026, WF: -1.45, WR: 1.43, WY: 0.41, ARCH: 0.444, clad: 0.05, sill: 0.13, flare: 0.046, hips: 0.036, hood: 0.024, hoodW: 0.7, sweepF: 0.29, sweepP: 3, sweepR: 0.2, grip: 0.045, endBlack: 0.46, gloss: 1, R: 0.08, flush: 1, tint: 0.28,
+    sculpt: [[0.34, 0.19, -0.042], [0.74, 0.085, 0.011]], blade: [0.505, 0.525, 0.024, 0.045], bladeTrim: 1,
+    bot: C(-2.38, 0.3, -1.9, 0.29, -1, 0.255, 1, 0.255, 1.9, 0.33, 2.38, 0.38), top: C(-2.38, 0.965, -2.2, 1.03, -1.6, 1.105, -1.1, 1.13, 0, 1.13, 1.2, 1.165, 2, 1.2, 2.38, 1.175),
+    crease: C(-2.38, 0.84, -1.6, 0.91, 0, 0.925, 1.2, 0.97, 2, 1.02, 2.38, 1.02), half: C(-2.38, 0.885, -2.05, 0.945, -1.45, 0.968, 0, 0.945, 1.43, 0.978, 1.95, 0.95, 2.38, 0.875),
+    nose: C(0, 0.11, 0.2, 0.03, 0.4, 0.005, 0.7, 0, 0.88, 0.015, 1, 0.085), tail: C(0, 0.16, 0.25, 0.045, 0.5, 0.005, 0.74, 0.02, 0.92, 0, 1, 0.05), low: LOW, up: UP,
+    roof: C(-1.22, 1.5, -0.45, 1.7, 0.1, 1.75, 0.8, 1.74, 1.5, 1.675, 2.25, 1.55), cab: { x0b: -1.27, x0t: -0.42, x1b: 2.27, x1t: 1.88, zb: 0.885, zt: 0.665, pr: 1.4 },
+    win: { a: 0.05, d: 0.23, kick: 0.14, eave: 0.105, belt: 0.05, trim: 'gloss' }, doors: [-0.86, 0.3, 1.31], mirror: [-0.7, 1.24, 0.965], mirrorMat: 'gloss', rails: [-0.2, 1.6, 0.58, 0.085, 'gloss'], fin: 1.62, wing: [1.8, 1.622, 0.59, 0.16], wingMat: 'gloss', pano: 0.8, seat: [-0.02, 0.99, 0.98, 0.96], rw: [0.18, 0.92], fins: [0.18, 0.4],
+    wheel: { n: 5, rim: 0.302, face: [C(0.16, -0.032, 0.5, -0.05, 1, -0.165, 1, -0.105, 0.6, -0.012, 0.6, 0.012, 1, 0.105, 1, 0.165, 0.5, 0.05, 0.16, 0.032)], web: C(0.2, -0.012, 1, -0.036, 1, 0.036, 0.2, 0.012) },
+    F: { plate: 0.6,
+      black: [C(0, 0.1, 1.44, 0.1, 1.44, 0.43, 1.05, 0.44, 0.78, 0.5, 0.6, 0.53, 0, 0.53), C(0, 0.868, 0.5, 0.871, 0.9, 0.886, 1.24, 0.922, 1.27, 0.962, 0.9, 0.93, 0.5, 0.913, 0, 0.91)],
       holes: [
-        { type: 'grille', lo: C(0, 1.045, 0.56, 1.045), hi: C(0, 1.075, 0.57, 1.075), bars: 1, barMat: 'chrome', depth: 0.03, edge: 'gloss', edgeR: 0.004 },
-        { type: 'lamp', lo: C(0.7, 0.895, 0.86, 0.91, 1.02, 0.925), hi: C(0.7, 1.095, 0.86, 1.095, 1.03, 1.09), eyes: [[0.5, 0.67, 0.028], [0.5, 0.33, 0.028]], depth: 0.055, n: 14, edge: 'gloss', edgeR: 0.009 },
-        { type: 'grille', lo: C(0, 0.765, 0.56, 0.765), hi: C(0, 0.86, 0.5, 0.86, 0.6, 0.83), bars: 3, barMat: 'gloss', depth: 0.05 },
-        { type: 'grille', lo: C(0, 0.535, 0.5, 0.535), hi: C(0, 0.715, 0.5, 0.715), bars: 5, barMat: 'gloss', depth: 0.05 }],
-      lights: [{ p: C(0.715, 1.076, 0.86, 1.078, 1, 1.074), r: 0.0095, off: -0.004 }, { p: C(0.715, 0.912, 0.86, 0.928, 0.975, 0.944), r: 0.0095, off: -0.004 }, { p: C(0.975, 0.944, 0.985, 0.99), r: 0.009, off: -0.004 }, { p: C(0.965, 1.015, 1.02, 1.017), r: 0.006, off: -0.002 }, { p: C(0.965, 1.04, 1.02, 1.041), r: 0.006, off: -0.002 }],
-      seams: [C(0, 1.135, 0.9, 1.135)], dots: [] },
-    B: { plate: 0.665,
-      black: [C(0, 0.1, 1.44, 0.1, 1.44, 0.74, 0.9, 0.74, 0, 0.74)],
-      holes: [{ type: 'tail', lo: C(0.72, 0.9, 0.95, 0.91), hi: C(0.72, 1.12, 0.95, 1.12), leds: [4, 0.1, 0.9], depth: 0.035, n: 10 }],
-      lights: [{ p: C(0.72, 1.11, 0.95, 1.11), r: 0.008 }, { p: C(0.72, 0.91, 0.95, 0.92), r: 0.008 }], seams: [C(0.68, 0.76, 0.68, 1.26), C(0, 0.78, 0.68, 0.78)], dots: [] },
+        { type: 'lamp', lo: C(0.8, 0.585, 1.0, 0.61), hi: C(0.86, 0.79, 1.05, 0.815), eyes: [[0.46, 0.76, 0.029], [0.46, 0.3, 0.029]], depth: 0.055, n: 12, edge: 'gloss', edgeR: 0.006 },
+        { type: 'grille', lo: C(0, 0.385, 0.72, 0.395), hi: C(0, 0.5, 0.55, 0.5, 0.72, 0.465), bars: 3, barMat: 'chrome', depth: 0.05, barR: 0.004, edge: 'gloss', edgeR: 0.005 }],
+      lights: [{ p: C(0, 0.889, 0.5, 0.892, 0.9, 0.908, 1.24, 0.943), r: 0.0095, n: 44 }, { p: C(0.775, 0.575, 0.838, 0.795), r: 0.0075 }, { p: C(1.03, 0.62, 1.075, 0.82), r: 0.005 }],
+      trims: [{ p: C(0, 0.345, 0.5, 0.345, 0.82, 0.375), w: 0.03 }], seams: [C(0, 0.955, 0.6, 0.96, 0.95, 0.985), C(0, 0.71, 0.46, 0.712, 0.72, 0.75)], dots: C(0.4, 0.6, 0.72, 0.58) },
+    B: { plate: 0.77,
+      black: [C(0, 0.1, 1.44, 0.1, 1.44, 0.53, 0.95, 0.57, 0.7, 0.61, 0, 0.61)],
+      holes: [{ type: 'tail', lo: C(0, 0.99, 0.6, 0.99, 0.9, 0.97, 1.25, 0.985), hi: C(0, 1.03, 0.6, 1.035, 0.9, 1.05, 1.27, 1.04), leds: [70, 0.2, 0.62], depth: 0.03 }],
+      lights: [{ p: C(0, 1.038, 0.6, 1.043, 0.9, 1.058, 1.27, 1.047), r: 0.006 }], trims: [{ p: C(0, 0.48, 0.4, 0.48, 0.6, 0.52), w: 0.034 }], seams: [C(0, 0.65, 0.62, 0.66, 0.7, 0.73, 0.69, 0.98)], dots: C(0.35, 0.58, 0.72, 0.59) },
   },
   // большой семейный кроссовер на три ряда: высокая решётка-«водопад», световая линия во всю ширину, фары столбиком, рейлинги
   family: {
@@ -394,7 +391,7 @@ function endParts(G, F, e, B) {
         const a = new THREE.SphereGeometry(r, 24, 16, 0, 7, 0, 1.25); a.rotateX(Math.PI / 2); a.applyMatrix4(M.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, -r * 0.35))); add('eye', a);
         const c = new THREE.CylinderGeometry(r * 1.32, r * 1.08, r * 1.1, 28, 1, true); c.rotateX(Math.PI / 2); c.applyMatrix4(M); add('chrome', c);
         const c2 = new THREE.TorusGeometry(r * 1.3, r * 0.1, 8, 32); c2.applyMatrix4(M.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, r * 0.52))); add('white', c2);
-        (B.glow ||= []).push([...p.clone().addScaledVector(d, dep + 0.03).toArray(), r * (G.S.armor ? 5 : 10), nn.x, nn.z]);
+        (B.glow ||= []).push([...p.clone().addScaledVector(d, dep + 0.03).toArray(), r * 10, nn.x, nn.z]);
         const bk = new THREE.CircleGeometry(r * 1.2, 24); bk.applyMatrix4(M.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, -r * 0.3))); add('gloss', bk);
       }
       // ламели, соты или «пиксели» в решётке
@@ -422,6 +419,11 @@ function detail(S, G) {
     if (S.win.trim !== 'none') add(S.win.trim || 'chrome', tube(G.ring.filter((_, i) => i % 2 === 0).map(([x, y]) => [x, y, s * (G.cabinZ(x, y) + 0.001)]), 0.0085, 170, true, 6));
     // ручки: скоба в цвет кузова над тёмной выемкой для пальцев
     for (const [x, y] of grips(S, G)) {
+      if (S.flush) {   // заподлицо с дверью
+        const bar = (L, H, out, bulge) => quadGrid(30, 8, (p, q) => { const u = p * 2 - 1, v = q * 2 - 1, k = Math.sqrt(Math.max(0, 1 - Math.abs(u) ** 10)), px = x + u * L * s, py = y + v * H * k; return new THREE.Vector3(px, py, s * (G.sideZ(px, py) + out + bulge * (1 - v * v) * k)); });
+        add('black', bar(GRIP + 0.006, 0.0195, 0.0012, 0)); add('painted', bar(GRIP, 0.0145, 0.0022, 0.0035)); add('chrome', bar(GRIP - 0.012, 0.0014, 0.0062, 0));
+        continue;
+      }
       const n = (r) => r ** 1.5, cup = (p, q) => { const a = p * Math.PI * 2, px = x + 0.062 * q * Math.cos(a), py = y - 0.004 + 0.03 * q * Math.sin(a); return new THREE.Vector3(px, py, s * (G.sideZ(px, py) + 0.0025)); };
       add('gloss', quadGrid(36, 6, cup));
       add('painted', quadGrid(40, 16, (p, q) => {
@@ -459,25 +461,6 @@ function detail(S, G) {
   if (S.rack) { const [a, b, z] = S.rack; for (let i = 0; i < 6; i++) { const x = mix(a, b, i / 5); add('black', tube([[x, G.roof(x) + 0.05, -z], [x, G.roof(x) + 0.055, z]], 0.013, 6)); } for (const s of [-1, 1]) for (const h of [0.05, 0.12]) add('black', tube([0, 0.25, 0.5, 0.75, 1].map((k) => [mix(a, b, k), G.roof(mix(a, b, k)) + h, s * z]), 0.012, 20));
     for (const x of [a, b]) add('black', tube([[x, G.roof(x) + 0.12, -z], [x, G.roof(x) + 0.12, z]], 0.012, 6)); for (const s of [-1, 1]) for (let i = 0; i < 5; i++) { const x = mix(a, b, i / 4); add('black', tube([[x, G.roof(x) - 0.03, s * z], [x, G.roof(x) + 0.12, s * z]], 0.01, 4)); }
     for (let i = -2; i <= 2; i++) { add('gloss', put(rbox(0.05, 0.07, 0.16, 0.012), a - 0.02, G.roof(a) + 0.09, i * 0.2)); add('white', put(rbox(0.006, 0.04, 0.13, 0.002), a - 0.047, G.roof(a) + 0.09, i * 0.2)); } }
-  if (S.spare) { const [x, y] = S.spare, t = new THREE.CylinderGeometry(0.36, 0.36, 0.2, 48); t.rotateZ(Math.PI / 2); add('black', put(t, x + 0.08, y, 0)); const c = new THREE.CylinderGeometry(0.3, 0.33, 0.03, 48); c.rotateZ(-Math.PI / 2); add('painted', put(c, x + 0.19, y, 0)); add('chrome', put(new THREE.TorusGeometry(0.335, 0.012, 8, 60), x + 0.18, y, 0, 0, Math.PI / 2)); }
-  // силовой бампер: толстые накладки поверх кузова — углы, «клыки», губа и защита снизу
-  if (S.armor) {
-    const pad = (k, e, s0, s1, y0, y1, th, pw = 10) => { for (const sd of s0 < 0 ? [1] : [-1, 1]) add(k, quadGrid(26, 14, (a, b) => { const q = (v) => Math.max(0, 1 - Math.abs(2 * v - 1) ** pw) ** 0.5; const f = q(a) * q(b), z = (v) => v < 0.04 ? 0 : v > 0.96 ? 1 : (v - 0.04) / 0.92; return G.skin(e, sd * mix(s0, s1, a), mix(y0, y1, b), -0.012 + th * f).p; })); };
-    pad('armor', -1, 0.6, 1.34, 0.535, 0.76, 0.085); pad('armor', -1, 0.53, 0.67, 0.48, 0.835, 0.135, 6); pad('armor', -1, -0.6, 0.6, 0.715, 0.77, 0.08, 8); pad('armor', -1, -0.6, 0.6, 0.465, 0.535, 0.08, 8);
-    pad('gloss', -1, 0.575, 0.625, 0.58, 0.72, 0.145, 6); pad('black', -1, 0.76, 1.06, 0.58, 0.715, 0.094, 14); pad('chrome', -1, -0.46, 0.46, 0.455, 0.49, 0.092, 8);
-    add('white', tube(spline([[0.79, 0.605], [1.02, 0.61]], 10).map(([s, y]) => G.skin(-1, s, y, 0.084).p), 0.004, 10, false, 5)); add('white', tube(spline([[0.79, 0.605], [1.02, 0.61]], 10).map(([s, y]) => G.skin(-1, -s, y, 0.084).p), 0.004, 10, false, 5));
-    pad('armor', 1, 0.4, 1.3, 0.55, 0.725, 0.07); pad('armor', 1, -0.42, 0.42, 0.5, 0.59, 0.06, 8);
-    // буксирные петли
-    for (const s of [-1, 1]) { const p = G.skin(-1, s * 0.6, 0.51, 0.13).p; add('hook', put(new THREE.TorusGeometry(0.03, 0.0095, 10, 24), p.x, p.y - 0.005, p.z, 0, 0, 0)); }
-  }
-  // платформа на крыше: плита на стойках, бортики и четыре прожектора
-  if (S.deckRack && !S.bow) {
-    const [a, b, z] = S.deckRack, h = 0.062, top = (x) => G.roof(x) + h;
-    for (const s of [-1, 1]) { const rail = []; for (let i = 0; i <= 18; i++) { const k = i / 18, x = mix(a, b + 0.16, k); rail.push([x, k > 0.93 ? G.roof(x) - 0.02 : top(x) + 0.012 - 0.03 * smooth(0.8, 0.95, k), s * z]); } add('armor', tube(rail, 0.026, 40, false, 10)); for (const k of [0.06, 0.36, 0.66]) add('black', put(rbox(0.09, 0.07, 0.035, 0.012), mix(a, b, k), G.roof(mix(a, b, k)) + 0.012, s * (z - 0.01))); }
-    for (let i = 0; i < 9; i++) { const x = mix(a + 0.12, b - 0.02, i / 8); add('armor', put(rbox(0.1, 0.018, 2 * z, 0.007), x, top(x), 0)); }
-    add('armor', put(rbox(0.17, 0.05, 2 * z + 0.05, 0.02, (u, t, r) => [u * 0.085 + 0.045 * r * r + 0.03 * t, (t - 0.5) * 0.05, r * (z + 0.025)]), a - 0.01, top(a) + 0.004, 0));
-    for (const k of [-1.5, -0.5, 0.5, 1.5]) { const q = k * 0.31, x = a - 0.0 + 0.045 * (q / z) ** 2, y = top(a) + 0.074; add('gloss', put(rbox(0.085, 0.082, 0.18, 0.02), x, y, q)); add('black', put(rbox(0.05, 0.03, 0.06, 0.006), x + 0.01, y - 0.048, q)); for (const j of [-0.038, 0.038]) { add('white', put(rbox(0.008, 0.042, 0.06, 0.004), x - 0.043, y, q + j)); } (B.glow ||= []).push([x - 0.12, y, q, 0.24, -1, 0]); }
-  }
   for (const [y, z] of S.pipes || []) for (const s of [-1, 1]) { const c = new THREE.CylinderGeometry(0.044, 0.044, 0.16, 28, 1, true); c.scale(1, 1, 1.5); c.rotateZ(Math.PI / 2); const x = G.skin(1, z, y).p.x - 0.09; add('chrome', put(c, x, y, s * z)); const k = new THREE.CircleGeometry(0.043, 24); k.scale(1.5, 1, 1); k.rotateY(Math.PI / 2); add('black', put(k, x + 0.045, y, s * z)); }
   for (const z of S.fins || []) for (const s of [-1, 1]) add('black', put(rbox(0.2, 0.12, 0.012, 0.004), G.skin(1, z, G.bot(2.2) + 0.06).p.x - 0.09, G.bot(2.2) + 0.03, s * z, 0, 0, 0.25));
   // номера с названием салона
@@ -614,7 +597,6 @@ export async function createCar(host, { breath = breath0, body = 'suv', color = 
     seats: std({ color: seats, roughness: 0.75 }), stitch: std({ color: accent, roughness: 0.7 }), mirror: std({ color: 0xdfe5ea, roughness: 0.05, metalness: 1 }), amber: std({ color: 0xff9a2e, roughness: 0.3, emissive: 0x7a3a00 }),
     white, red, eye, screen: std({ color: 0x0a1620, roughness: 0.2, emissive: 0x3a7f92, emissiveIntensity: 0.1 }), plates: std({ map: plateMap(plate), roughness: 0.5 }), lens: glassy(0xe8f0f8, 0.13), redLens: glassy(0xb00812, 0.34),
     copper: std({ color: accent, roughness: 0.25, metalness: 0.9 }), bow: new THREE.MeshPhysicalMaterial({ color: bowColor, roughness: 0.42, sheen: 1, sheenColor: new THREE.Color(bowColor).lerp(new THREE.Color(0xffffff), 0.35), sheenRoughness: 0.35, side: THREE.DoubleSide }) };
-  mats.armor = std({ color: 0x33373c, roughness: 0.5, metalness: 0.25 }); mats.hook = std({ color: 0xd8452a, roughness: 0.4 });
   mats.sash = mats.bow; mats.fin = std({ color: finColor, roughness: 0.24, metalness: 1 });
   // бант — отдельной деталью: «завязывается», когда машина остановилась
   const bowG = new THREE.Group(); let sashM = null; const uSash = { value: withBow ? 0 : 1 };
